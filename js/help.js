@@ -15,7 +15,8 @@ import { S, ui } from "./state.js";
 // 7: the session is still there after a refresh or a closed tab.
 // 8: example results in "What you get", and every button in "How to use".
 // 9: seeing the solution in any round.
-const HELP_VERSION = 9;
+// 10: problem sets.
+const HELP_VERSION = 10;
 
 /** The guide version this visitor has seen: 0 if never, 1 for the "1" stored before versions existed. */
 function seenVersion() {

@@ -307,6 +307,8 @@ const en = {
     "Pick a few problems that come with solutions, and keep your book or notes within reach. You won't need those until round 2.",
   "howto.workTitle": "2. Work on a problem",
   "howto.startSession": "Press <b>Start session</b> when you sit down to practise. Your work time starts here.",
+  "howto.sets":
+    "Working through a set, like a chapter or an exercise with several parts? Type its name in <b>Problem set</b>. Each part gets its own timer, and the next problems go in the set too, until you change it.",
   "howto.startTimer":
     "With the problem in front of you, press <b>Start timer</b>. Round 1 begins, and you can switch to another tab or window.",
   "howto.solved": "If you find the answer, press <b>Solved</b>. You don't have to wait for the alarm.",
@@ -332,6 +334,8 @@ const en = {
   "howto.shareSend": "Press <b>Download image</b> or <b>Copy text</b>. Some browsers also have a <b>Share</b> button.",
   "howto.shareDone": "<b>Done</b> deletes the session, so save what you want to keep first.",
   "howto.names": "Names can be up to {chars} characters. They also show on the <b>Problems</b> image.",
+  "help.logSets":
+    "Problems in a set are listed under its name, numbered from 1. Click the set's name to rename it, or to put problems that have no set in one.",
   "howto.miniTitle": "The mini timer",
   "howto.miniButtons": "It has the same buttons, so you can go on to the next round without coming back here.",
   "howto.settingsTitle": "Changing the settings",
@@ -628,6 +632,8 @@ const id = {
     "Pilih beberapa soal yang ada pembahasannya, lalu taruh buku atau catatan di dekatmu. Keduanya baru dipakai mulai ronde 2.",
   "howto.workTitle": "2. Kerjakan satu soal",
   "howto.startSession": "Tekan <b>Mulai sesi</b> saat mulai berlatih. Waktu latihanmu dihitung dari sini.",
+  "howto.sets":
+    "Mengerjakan satu set soal, misalnya satu bab atau satu latihan yang terdiri dari beberapa bagian? Tulis namanya di <b>Set soal</b>. Setiap bagian punya timer sendiri, dan soal-soal berikutnya ikut masuk ke set itu sampai kamu menggantinya.",
   "howto.startTimer":
     "Kalau soalnya sudah di depanmu, tekan <b>Mulai timer</b>. Ronde 1 dimulai, dan kamu boleh pindah ke tab atau jendela lain.",
   "howto.solved": "Kalau jawabannya ketemu, tekan <b>Berhasil</b>. Tidak perlu menunggu alarm.",
@@ -653,6 +659,8 @@ const id = {
   "howto.shareSend": "Tekan <b>Unduh gambar</b> atau <b>Salin teks</b>. Di beberapa browser ada juga tombol <b>Bagikan</b>.",
   "howto.shareDone": "Tombol <b>Selesai</b> menghapus sesinya, jadi simpan dulu hasilnya kalau masih perlu.",
   "howto.names": "Judul soal maksimal {chars} karakter, dan ikut tampil di gambar <b>Per soal</b>.",
+  "help.logSets":
+    "Soal dalam satu set dikelompokkan di bawah nama setnya dan dinomori mulai dari 1. Klik nama setnya untuk menggantinya, atau untuk memasukkan soal yang belum punya set ke dalam satu set.",
   "howto.miniTitle": "Timer mini",
   "howto.miniButtons": "Tombolnya sama, jadi kamu bisa lanjut ke ronde berikutnya tanpa kembali ke halaman ini.",
   "howto.settingsTitle": "Mengubah pengaturan",
