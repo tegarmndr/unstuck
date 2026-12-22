@@ -71,7 +71,7 @@ js/showcase.js    the What you get popup: example results
 js/i18n.js        every piece of text the app shows, by language
 js/icons.js       button icons
 test/             the tests: test/<name>.test.js tests js/<name>.js; test/helpers/ stands in for the browser
-scripts/          commit and test layout checks, the link preview image, and the build that versions asset URLs for GitHub Pages
+scripts/          commit, test layout and coverage checks, the link preview image, and the build that versions asset URLs for GitHub Pages
 ```
 
 The modules have to be served over HTTP, not opened as files, and the mini timer needs `localhost` or
@@ -180,11 +180,13 @@ The same check, `scripts/check-commit-msg.sh`, runs in CI on the PR title and on
 ## Tests
 
 ```sh
+npm install        # once: the test tools in package.json, nothing the site uses
 npm test
+npm run coverage   # the tests again, measuring which lines they run
 ```
 
-They use Node's own test runner (20.11 or later), so there's nothing to install. CI runs them on every
-PR, and a push to `main` is only deployed if they pass.
+They use Node's own test runner (20.19 or later). CI runs `npm run coverage` on every PR, and a push to
+`main` is only deployed if it passes.
 
 Each file in `js/` has its tests in `test/` under the same name: `js/timer.js` → `test/timer.test.js`.
 A test goes in the file of the module whose behaviour it checks, even when it goes through another
@@ -208,6 +210,17 @@ of that script: take a file off the list in the PR that adds its tests.
 `test/helpers/browser.js` stands in for the browser and its clock. It draws nothing, so layout, sound, the mini
 timer and the share images still need a look in a real browser. When you fix a bug in the timer or the
 saved session, add a test that fails without the fix.
+
+### Coverage
+
+`npm run coverage` runs the tests under [c8](https://github.com/bcoe/c8) and then
+`scripts/check-coverage.mjs`. Every file in `js/` needs **90%** of its lines, branches and functions
+run by the tests, and a file no test loads counts as 0%. The table it prints shows the lines no test
+reaches, and `coverage/index.html` shows them in the code.
+
+The files below 90% are listed at the top of the script with the coverage they have now. They may not
+go below it: when a PR adds tests, raise the file's numbers, and take the file off the list once it
+reaches 90%. The check fails until you do, so the list only gets shorter.
 
 ## Releasing
 
