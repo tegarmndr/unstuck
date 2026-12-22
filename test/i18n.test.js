@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
-import "./browser.js";
+import "./helpers/browser.js";
 
 const { LANGUAGES, STRINGS } = await import("../js/i18n.js");
 const { en } = STRINGS;

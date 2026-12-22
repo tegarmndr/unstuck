@@ -63,7 +63,7 @@ export const START = new Date("2026-01-05T09:00:00Z").getTime();
 /** Runs the clock forward by this many minutes, timers included. */
 export const pass = (minutes) => mock.timers.tick(minutes * MIN);
 
-const { S, ui } = await import("../js/state.js");
+const { S, ui } = await import("../../js/state.js");
 
 /** The page as it is right after loading; what's stored stays. */
 export function freshPage(now = START) {

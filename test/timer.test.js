@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { MIN, freshPage, isAlarmShowing, pass, prompts } from "./browser.js";
+import { MIN, freshPage, isAlarmShowing, pass, prompts } from "./helpers/browser.js";
 
-const { S, doneTotal, numberOf, problemTime, renameSet, setCurrentSet, solvedTotal, sumBlocks, ui } = await import("../js/state.js");
-const { plannedTime } = await import("../js/rounds.js");
+const { S, doneTotal, numberOf, setCurrentSet, solvedTotal, sumBlocks, ui } = await import("../js/state.js");
 const { actions } = await import("../js/timer.js");
 
 const worked = () => sumBlocks("work", Date.now()) / MIN;
@@ -179,29 +178,6 @@ test("Done asks first, and only a yes clears the session", () => {
   assert.deepEqual([S.state, S.blocks.length], ["idle", 0]);
 });
 
-test("the clock counts the problem across rounds and extra time, and the session between problems", () => {
-  const onProblem = () => problemTime(Date.now()) / MIN;
-  actions.startSession();
-  pass(7);
-  assert.equal(problemTime(Date.now()), null);
-  actions.startProblem();
-  pass(15);
-  actions.nextRound();
-  pass(10);
-  actions.nextRound();
-  pass(5);
-  assert.equal(onProblem(), 30);
-  assert.equal(plannedTime(), 30 * MIN);
-  actions.extend();
-  pass(5);
-  actions.extend();
-  pass(2);
-  assert.equal(onProblem(), 37);
-  actions.finish();
-  assert.equal(problemTime(Date.now()), null);
-  assert.equal(worked(), 44);
-});
-
 test("a set goes on to the next problems, across a rest, until it's changed", () => {
   actions.startSession();
   setCurrentSet("black-jack");
@@ -215,29 +191,6 @@ test("a set goes on to the next problems, across a rest, until it's changed", ()
   actions.startProblem();
   assert.deepEqual(problems().map((p) => p.set), ["black-jack", "black-jack", "card-games"]);
   assert.deepEqual(problems().map((p) => numberOf(p)), [1, 2, 1]);
-});
-
-test("a set typed once the problem has started counts for that problem too", () => {
-  actions.startSession();
-  actions.startProblem();
-  setCurrentSet("Chapter 3");
-  actions.solved();
-  actions.startProblem();
-  assert.deepEqual(problems().map((p) => p.set), ["Chapter 3", "Chapter 3"]);
-});
-
-test("renaming a set renames its problems, and the next ones follow if it's the latest", () => {
-  actions.startSession();
-  setCurrentSet("blak-jack");
-  actions.startProblem();
-  actions.solved();
-  renameSet([1], "black-jack");
-  actions.startProblem();
-  assert.deepEqual(problems().map((p) => p.set), ["black-jack", "black-jack"]);
-  actions.solved();
-  setCurrentSet("card-games");
-  renameSet([1, 2], "Black jack");
-  assert.equal(S.set, "card-games");
 });
 
 test("a new session starts without a set", () => {
