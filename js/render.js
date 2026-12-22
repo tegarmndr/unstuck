@@ -213,19 +213,20 @@ export function tick() {
   document.title = t(titleKey[S.state] ?? "title.idle", { cd: v.cd, round: S.round });
 
   if (ui.logOpen && S.blocks.length) renderSummary(now);
-  if (mini) tickMini(v, work, problem, over);
+  if (mini) tickMini(v, work, problem, over, set);
 }
 
-function tickMini(v, work, problem, over) {
+function tickMini(v, work, problem, over, set) {
   const d = mini.document;
   const clock = d.getElementById("mSession");
   clock.textContent =
     S.state === "idle"
       ? ""
       : problem !== null
-        ? t("mini.problemTime", { problem: S.problemNo, time: hms(problem) })
+        ? t("mini.problemTime", { problem: numberOf(openProblem()), time: hms(problem) })
         : t("mini.session", { time: hms(work), paused: S.state === "rest" ? t("top.paused") : "" });
   clock.classList.toggle("over", over);
+  d.getElementById("mSet").textContent = set;
   showTime(d.getElementById("mCd"), v.cd);
   d.getElementById("mStatus").textContent = ui.askGiveUp
     ? t("giveUp.askShort")
