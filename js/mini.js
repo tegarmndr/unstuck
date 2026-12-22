@@ -114,5 +114,8 @@ function reopenOnInteraction(e) {
   if (e.target.closest?.('[data-action="toggleMini"],[data-action="endSession"]')) return;
   openMini();
 }
-document.addEventListener("pointerdown", reopenOnInteraction, true);
-document.addEventListener("keydown", reopenOnInteraction, true);
+// On click and keyup, not pointerdown and keydown: the window takes the focus as it opens, so opening
+// it on the press would swallow the click it belongs to (Start timer would do nothing). The press
+// still counts as the user's action when the click or keyup arrives.
+document.addEventListener("click", reopenOnInteraction, true);
+document.addEventListener("keyup", reopenOnInteraction, true);
