@@ -20,7 +20,6 @@ const BELOW_TARGET = {
   "howto.js": { lines: 0, branches: 0, functions: 0 },
   "icons.js": { lines: 0, branches: 0, functions: 0 },
   "main.js": { lines: 0, branches: 0, functions: 0 },
-  "mini.js": { lines: 46, branches: 40, functions: 27 },
   "render.js": { lines: 0, branches: 0, functions: 0 },
   "showcase.js": { lines: 43, branches: 100, functions: 27 },
 };

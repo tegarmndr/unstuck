@@ -6,7 +6,13 @@ import { readFileSync } from "node:fs";
 import { mock } from "node:test";
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
 
-GlobalRegistrator.register({ url: "http://localhost:5500/", width: 1280, height: 800 });
+GlobalRegistrator.register({
+  url: "http://localhost:5500/",
+  width: 1280,
+  height: 800,
+  // Stylesheets aren't loaded (nothing here is drawn); without this a <link> to one is reported as an error
+  settings: { handleDisabledFileLoadingAsSuccess: true },
+});
 
 // The body of index.html without its scripts: the tests load the modules themselves
 const page = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
