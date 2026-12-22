@@ -49,6 +49,7 @@ define("document", document);
 define("localStorage", localStorage);
 define("navigator", { languages: ["en"], locks });
 define("addEventListener", () => {});
+define("matchMedia", () => ({ matches: false, addEventListener() {} }));
 /** The answer to the next prompts; `asked` collects their texts. */
 export const prompts = { answer: true, asked: [] };
 define("confirm", (text) => {

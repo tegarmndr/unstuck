@@ -57,8 +57,7 @@ export async function openMini() {
   }
 
   const d = mini.document;
-  d.documentElement.dataset.theme = theme;
-  if (palette !== "violet") d.documentElement.dataset.palette = palette;
+  applyAppearance(theme, palette);
   d.head.innerHTML = `<meta charset="UTF-8"><title>Unstuck</title>
     <link rel="stylesheet" href="${new URL("css/mini.css", document.baseURI)}">`;
   d.body.innerHTML = `
@@ -97,13 +96,22 @@ export function toggleMini() {
   else closeMini();
 }
 
-onAppearanceChange(({ theme: t, palette: p }) => {
+// The window doesn't always see the system's light or dark setting as the page does: with Chrome set
+// to Light on a computer set to Dark, the page is light but the window is dark. So for System, the
+// page tells the window which one it is showing.
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
+const shownTheme = (t) => (t === "system" ? (systemDark.matches ? "dark" : "light") : t);
+
+function applyAppearance(t, p) {
   if (!mini) return;
   const html = mini.document.documentElement;
-  html.dataset.theme = t;
+  html.dataset.theme = shownTheme(t);
   if (p === "violet") delete html.dataset.palette;
   else html.dataset.palette = p;
-});
+}
+
+onAppearanceChange(({ theme: t, palette: p }) => applyAppearance(t, p));
+systemDark.addEventListener("change", () => applyAppearance(theme, palette));
 
 // Browsers only allow opening PiP right after a click or key press on the page itself (clicking the
 // browser's tab doesn't count). So if the window was closed but the mini timer is still on, the first
@@ -114,5 +122,8 @@ function reopenOnInteraction(e) {
   if (e.target.closest?.('[data-action="toggleMini"],[data-action="endSession"]')) return;
   openMini();
 }
-document.addEventListener("pointerdown", reopenOnInteraction, true);
-document.addEventListener("keydown", reopenOnInteraction, true);
+// On click and keyup, not pointerdown and keydown: the window takes the focus as it opens, so opening
+// it on the press would swallow the click it belongs to (Start timer would do nothing). The press
+// still counts as the user's action when the click or keyup arrives.
+document.addEventListener("click", reopenOnInteraction, true);
+document.addEventListener("keyup", reopenOnInteraction, true);
