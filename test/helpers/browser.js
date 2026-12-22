@@ -126,10 +126,30 @@ freshMarkup();
 
 const { S, ui } = await import("../../js/state.js");
 
-/** The page as it is right after loading; what's stored stays. */
-export function freshPage(now = START) {
+let pages = 0;
+
+/**
+ * The clock for a new page. The mocked clock numbers its timers from 1 again each time, so a module
+ * still holding a timer from an earlier test would clear one of this test's by clearing its own:
+ * timers from an earlier page are ignored here, as a browser would never mix them up.
+ */
+function freshClock(now) {
   mock.timers.reset();
   mock.timers.enable({ apis: ["setTimeout", "setInterval", "Date"], now });
+  const current = ++pages;
+  for (const [set, clear] of [
+    ["setTimeout", "clearTimeout"],
+    ["setInterval", "clearInterval"],
+  ]) {
+    const [setTimer, clearTimer] = [globalThis[set], globalThis[clear]];
+    globalThis[set] = (...args) => Object.assign(setTimer(...args), { page: current });
+    globalThis[clear] = (timer) => timer?.page === current && clearTimer(timer);
+  }
+}
+
+/** The page as it is right after loading; what's stored stays. */
+export function freshPage(now = START) {
+  freshClock(now);
   Object.assign(S, {
     state: "idle",
     blocks: [],
