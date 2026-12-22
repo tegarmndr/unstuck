@@ -13,7 +13,7 @@ export let mini = null;
  * Whether the user has the mini timer on. Only the Mini timer button changes it: closing the PiP
  * window or ending a session leaves it on, so the window comes back. Kept across visits.
  */
-export let miniOn = loadMiniOn();
+export let miniOn = storedMiniOn();
 let opening = false; // a requestWindow() call is in flight
 let handlers = { onClick: () => {}, onChange: () => {} };
 
@@ -22,7 +22,8 @@ export function configureMini(h) {
   handlers = h;
 }
 
-function loadMiniOn() {
+/** On, unless it was turned off on an earlier visit. */
+export function storedMiniOn() {
   try {
     return localStorage.getItem(STORAGE_KEYS.mini) !== "off";
   } catch {
