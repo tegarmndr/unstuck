@@ -2,6 +2,6 @@
   "all": true,
   "src": ["js"],
   "include": ["js/**"],
-  "reporter": ["text", "html", "json-summary"],
+  "reporter": ["text", "html", "json-summary", "lcov"],
   "reports-dir": "coverage"
 }

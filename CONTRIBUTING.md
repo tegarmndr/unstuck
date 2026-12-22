@@ -245,6 +245,14 @@ reaches, and `coverage/index.html` shows them in the code.
 
 That goes for a new file too, from the PR that adds it.
 
+CI also sends the coverage to [Codecov](https://app.codecov.io/github/tegarmndr/unstuck) (`codecov.yml`),
+which compares each PR with `main` and adds two checks and a comment to it:
+
+- **codecov/project**: the coverage of the whole project may stay the same or go up, not down.
+- **codecov/patch**: 90% of the lines the PR adds or changes are run by the tests.
+
+What `main` measures once a PR is merged is what the next PR is compared with, so coverage only goes up.
+
 ## Releasing
 
 Releases are cut from `main` after the PRs for them are merged. Each one is a GitHub release with a

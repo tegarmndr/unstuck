@@ -1,0 +1,19 @@
+# Codecov: what a pull request's coverage is checked against. Docs: https://docs.codecov.com/docs/codecovyml-reference
+# The coverage comes from the test job in .github/workflows/deploy.yml (c8, coverage/lcov.info).
+coverage:
+  precision: 2
+  round: down
+  status:
+    # The whole project, against main where the PR started: it may stay the same or go up, not down
+    project:
+      default:
+        target: auto
+        threshold: 0%
+    # The lines the PR adds or changes: 90% of them run by the tests, like every file in js/
+    patch:
+      default:
+        target: 90%
+
+comment:
+  layout: "condensed_header, diff, files"
+  require_changes: false
