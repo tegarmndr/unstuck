@@ -167,13 +167,11 @@ BREAKING CHANGE: saved sessions from older versions show the old round lengths.
 Refs: #12
 ```
 
-## Local check (recommended)
+## Local check
 
-Enable the commit-msg hook once per clone, so bad messages are caught before you push:
-
-```sh
-git config core.hooksPath .githooks
-```
+`npm install` turns on the commit-msg hook in `.githooks/` (the `prepare` script runs
+`git config core.hooksPath .githooks`), so bad messages are caught before you push. To turn it on
+without installing anything, run that `git config` line yourself.
 
 The same check, `scripts/check-commit-msg.sh`, runs in CI on the PR title and on the full message of every commit in the PR.
 
