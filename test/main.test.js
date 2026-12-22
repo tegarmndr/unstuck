@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, test } from "node:test";
-import { audio, freshPage, localStorage, MIN, pass, START, storage } from "./helpers/browser.js";
+import { $, audio, freshPage, localStorage, MIN, pass, START, storage } from "./helpers/browser.js";
 import "./helpers/canvas.js";
 import { freshPip, pip, settle } from "./helpers/pip.js";
 
@@ -41,7 +41,6 @@ const { actions } = await import("../js/timer.js");
 const { closeMini } = await import("../js/mini.js");
 const { render } = await import("../js/render.js");
 
-const $ = (id) => document.getElementById(id);
 const click = (el, target = el) => {
   el.dispatchEvent(new Event("pointerdown", { bubbles: true }));
   target.dispatchEvent(new Event("click", { bubbles: true }));
@@ -273,6 +272,7 @@ describe("using the page", () => {
   });
 });
 
+// How a popup closes is in help.test.js (initPopup); here, that each one is closed by the page
 describe("the popups", () => {
   beforeEach(() => {
     page();
@@ -285,33 +285,18 @@ describe("the popups", () => {
     ["showcase", "showcaseOpen"],
     ["invite", "inviteOpen"],
   ]) {
-    test(`${id}: closes on a click outside it, or Escape`, () => {
+    test(`${id} closes on a click outside it, or Escape`, () => {
       const dialog = $(id);
       ui[open] = true;
       render();
       assert.equal(dialog.open, true);
-
-      // Pressed inside, let go outside, as when selecting text: stays open
-      click(dialog.firstElementChild, dialog);
-      assert.equal(ui[open], true);
-      assert.equal(dialog.open, true);
-      // Clicked inside
-      click(dialog.firstElementChild);
-      assert.equal(dialog.open, true);
-
       click(dialog);
-      assert.equal(ui[open], false);
-      assert.equal(dialog.open, false);
+      assert.deepEqual([ui[open], dialog.open], [false, false]);
 
       ui[open] = true;
       render();
-      dialog.firstElementChild.dispatchEvent(new Event("cancel", { bubbles: true, cancelable: true }));
-      assert.equal(dialog.open, true, "a cancel from inside isn't Escape");
-      const escapeKey = new Event("cancel", { cancelable: true });
-      dialog.dispatchEvent(escapeKey);
-      assert.ok(escapeKey.defaultPrevented, "closed by the page, so it draws the rest too");
-      assert.equal(ui[open], false);
-      assert.equal(dialog.open, false);
+      dialog.dispatchEvent(new Event("cancel", { cancelable: true }));
+      assert.deepEqual([ui[open], dialog.open], [false, false]);
     });
   }
 });

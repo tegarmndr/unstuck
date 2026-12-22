@@ -131,6 +131,9 @@ for (const name of ["getItem", "setItem", "removeItem"]) {
   });
 }
 
+/** The element with this id. */
+export const $ = (id) => document.getElementById(id);
+
 export const MIN = 60000;
 export const START = new Date("2026-01-05T09:00:00Z").getTime();
 

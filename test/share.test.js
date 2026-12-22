@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
-import { freshPage, MIN, pass } from "./helpers/browser.js";
+import { $, freshPage, MIN, pass } from "./helpers/browser.js";
 import { drawn } from "./helpers/canvas.js";
 
 const { APP_URL } = await import("../js/config.js");
@@ -153,7 +153,6 @@ const ended = () => [
   work(at(9, 40), at(9, 50), [problem(3, at(9, 40), at(9, 50), { solved: true })]),
 ];
 
-const $ = (id) => document.getElementById(id);
 const status = () => $("shareStatus").textContent;
 
 /** The browser's share sheet and clipboard, as far as the page uses them; each call is kept. */

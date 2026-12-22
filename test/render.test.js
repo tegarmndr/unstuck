@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { freshPage, MIN, pass, START } from "./helpers/browser.js";
+import { $, freshPage, MIN, pass, START } from "./helpers/browser.js";
 import { freshPip, pip, settle } from "./helpers/pip.js";
 
 const { render, tick } = await import("../js/render.js");
@@ -9,7 +9,6 @@ const { actions } = await import("../js/timer.js");
 const miniModule = await import("../js/mini.js");
 const { closeMini } = miniModule;
 
-const $ = (id) => document.getElementById(id);
 const text = (id) => $(id).textContent;
 /** The buttons shown, by what they do and what they say. */
 const buttons = (root = $("actions")) =>
