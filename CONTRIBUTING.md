@@ -87,6 +87,7 @@ Everything is in the visitor's own `localStorage`:
 | `unstuck-theme` | Theme choice | Only if you pick Light or Dark |
 | `unstuck-rounds` | Round 1–3 durations | Only if they differ from the defaults |
 | `unstuck-palette` | Colour palette | Only if you pick one other than Violet |
+| `unstuck-mini` | `off` when you turn the mini timer off | Only while it's off |
 | `unstuck-lang` | Language | Only if you pick one; until then it follows your browser |
 | `unstuck-help-seen` | Which version of the How it works guide you've seen, so it only opens once and can flag what's new | After you close or open it |
 | `unstuck-session` | The current session: its times, results and the names you gave to problems | From **Start session** until **Done** |

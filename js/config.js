@@ -13,4 +13,5 @@ export const STORAGE_KEYS = {
   palette: "unstuck-palette",
   lang: "unstuck-lang",
   session: "unstuck-session",
+  mini: "unstuck-mini",
 };
