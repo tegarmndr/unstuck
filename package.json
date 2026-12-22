@@ -7,6 +7,7 @@
     "node": ">=20.19"
   },
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
     "test": "node --test test/*.test.js && node scripts/check-test-layout.mjs",
     "coverage": "c8 node --test test/*.test.js && node scripts/check-coverage.mjs && node scripts/check-test-layout.mjs"
   },

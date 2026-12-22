@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rejects commits whose message isn't a Conventional Commit (https://www.conventionalcommits.org/en/v1.0.0/).
-# Enable once per clone:  git config core.hooksPath .githooks
+# Turned on by npm install (the prepare script), or by hand:  git config core.hooksPath .githooks
 set -euo pipefail
 
 # The message as git will store it: drop the `git commit -v` diff and comment lines.
