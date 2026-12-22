@@ -93,6 +93,9 @@ const en = {
   "bar.settings": "Settings",
   "bar.log": "History",
   "bar.mini": "Mini timer",
+  "bar.miniOn": "On",
+  "bar.miniOff": "Off",
+  "bar.miniClosed": "The mini timer is closed. Click anywhere on this page to show it again.",
 
   // Small print at the bottom of the page
   notAi: "Unstuck is not an AI and can't answer problems for you. It's only a timer.",
@@ -411,6 +414,9 @@ const id = {
   "bar.settings": "Pengaturan",
   "bar.log": "Riwayat",
   "bar.mini": "Timer mini",
+  "bar.miniOn": "Aktif",
+  "bar.miniOff": "Mati",
+  "bar.miniClosed": "Timer mini tertutup. Klik di mana saja di halaman ini untuk menampilkannya lagi.",
 
   notAi: "Unstuck bukan AI dan tidak bisa menjawab soal untukmu. Ini hanya timer.",
   sourceCode: "Kode sumber di GitHub",
