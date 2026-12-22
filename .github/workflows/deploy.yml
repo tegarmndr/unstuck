@@ -52,6 +52,14 @@ jobs:
       # mirrors js/ (scripts/check-test-layout.mjs)
       - name: Run the tests and check coverage
         run: npm run coverage
+      # Sends the coverage to Codecov (codecov.yml), which compares a PR with main: coverage may not
+      # drop, and the lines the PR adds or changes need 90%. main's numbers become the ones to beat
+      # once it's merged. No token: the repo is public and Codecov takes public uploads without one.
+      - name: Upload the coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          files: coverage/lcov.info
+          disable_search: true
 
   deploy:
     if: github.event_name != 'pull_request'
