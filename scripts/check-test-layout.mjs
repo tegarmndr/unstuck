@@ -6,10 +6,6 @@
 
 import { readdirSync } from "node:fs";
 
-// Files that don't have tests yet. Take a file off the list in the PR that adds its tests; the
-// check fails if a file on the list has tests, so the list only gets shorter.
-const NOT_TESTED_YET = ["config.js", "help.js", "howto.js", "icons.js"];
-
 const list = (dir, ending) =>
   readdirSync(new URL(`../${dir}/`, import.meta.url), { withFileTypes: true })
     .filter((e) => e.isFile() && e.name.endsWith(ending))
@@ -17,24 +13,17 @@ const list = (dir, ending) =>
 
 const sources = list("js", ".js");
 const tests = list("test", ".test.js");
-const untested = new Set(NOT_TESTED_YET.map((f) => f.replace(/\.js$/, "")));
 const problems = [];
 
 for (const name of sources) {
-  if (untested.has(name)) {
-    if (tests.includes(name))
-      problems.push(`test/${name}.test.js exists: take ${name}.js off NOT_TESTED_YET in this script`);
-  } else if (!tests.includes(name)) problems.push(`js/${name}.js has no tests: add test/${name}.test.js`);
+  if (!tests.includes(name)) problems.push(`js/${name}.js has no tests: add test/${name}.test.js`);
 }
 for (const name of tests) {
   if (!sources.includes(name)) problems.push(`test/${name}.test.js tests no file: name it after the js/ file it tests`);
-}
-for (const name of untested) {
-  if (!sources.includes(name)) problems.push(`${name}.js is on NOT_TESTED_YET but isn't in js/: take it off the list`);
 }
 
 if (problems.length) {
   console.error(`test/ doesn't mirror js/:\n${problems.map((p) => `  - ${p}`).join("\n")}`);
   process.exit(1);
 }
-console.log(`test/ mirrors js/: ${sources.length - untested.size} of ${sources.length} files have tests`);
+console.log(`test/ mirrors js/: all ${sources.length} files have tests`);

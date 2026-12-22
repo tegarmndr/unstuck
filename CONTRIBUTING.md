@@ -203,8 +203,7 @@ Each file in `js/` has its tests in `test/` under the same name: `js/timer.js` â
 A test goes in the file of the module whose behaviour it checks, even when it goes through another
 one to get there: naming a set is in `state.test.js`, though the test presses the timer's buttons.
 `npm test` also runs `scripts/check-test-layout.mjs`, which fails when a file in `js/` has no tests
-or a test file is named after nothing. The files that don't have tests yet are listed at the top
-of that script: take a file off the list in the PR that adds its tests.
+or a test file is named after nothing, so a new file in `js/` comes with its tests.
 
 | File                    | Covers                                                                  |
 | ----------------------- | ----------------------------------------------------------------------- |
@@ -223,6 +222,10 @@ of that script: take a file off the list in the PR that adds its tests.
 | `test/format.test.js`   | Countdown and durations                                                 |
 | `test/showcase.test.js` | The example session in What you get adds up                             |
 | `test/invite.test.js`   | Share Unstuck: the links, the story image, copy, share and download     |
+| `test/help.test.js`     | The line under the buttons; How it works; closing a popup               |
+| `test/howto.test.js`    | How to use: the buttons by their names, its language                    |
+| `test/icons.test.js`    | The buttons' icons, and that each one asked for exists                  |
+| `test/config.test.js`   | Round limits, the address, what's stored and under which names          |
 
 `test/helpers/browser.js` sets up the browser for the tests: [happy-dom](https://github.com/capricorn86/happy-dom)
 with the markup of `index.html`, put back before each test with `freshPage()`, and a clock the tests
@@ -240,9 +243,7 @@ fails without the fix.
 run by the tests, and a file no test loads counts as 0%. The table it prints shows the lines no test
 reaches, and `coverage/index.html` shows them in the code.
 
-The files below 90% are listed at the top of the script with the coverage they have now. They may not
-go below it: when a PR adds tests, raise the file's numbers, and take the file off the list once it
-reaches 90%. The check fails until you do, so the list only gets shorter.
+That goes for a new file too, from the PR that adds it.
 
 ## Releasing
 
