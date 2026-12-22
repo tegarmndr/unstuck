@@ -156,24 +156,15 @@ function drawHeader(ctx, p, logo, y, date = "") {
 /** The app's address as people read it, without https:// */
 const address = () => APP_URL.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
-/** Tagline and address, ending at `bottom` */
+/** Tagline, with the address on the line under it, ending at `bottom` */
 function drawFooter(ctx, p, bottom) {
   ctx.fillStyle = p.line;
   ctx.fillRect(PAD, bottom - 96, INNER, 2);
   ctx.font = `500 30px ${SANS}`;
-  const tagline = t("tagline");
-  const oneLine = ctx.measureText(tagline).width + ctx.measureText(address()).width + 40 <= INNER;
   ctx.fillStyle = p.muted;
-  ctx.fillText(tagline, PAD, oneLine ? bottom - 30 : bottom - 46);
+  ctx.fillText(t("tagline"), PAD, bottom - 46);
   ctx.fillStyle = p.accent;
-  if (oneLine) {
-    ctx.textAlign = "right";
-    ctx.fillText(address(), WIDTH - PAD, bottom - 30);
-    ctx.textAlign = "left";
-  } else {
-    // A longer tagline (some languages) gets its own line, with the address under it
-    ctx.fillText(address(), PAD, bottom - 2);
-  }
+  ctx.fillText(address(), PAD, bottom - 2);
 }
 
 const TOPIC = 72;
@@ -330,7 +321,7 @@ function drawProblems(ctx, p, s, top, bottom) {
     else (size.compact ? drawProblemLine : drawProblemRow)(ctx, p, item.problem, y);
     y += item.h;
   }
-  if (more) drawMore(ctx, p, more, y, size.compact ? 46 : 60);
+  if (more) drawMore(ctx, p, more, y, 46); // only compact rows leave any out
 }
 
 /** A problem on two lines: its name and time, and its result under them */
