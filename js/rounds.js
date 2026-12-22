@@ -7,7 +7,8 @@ import { S } from "./state.js";
 
 const validMin = (v) => Number.isInteger(v) && v >= ROUND_LIMITS.min && v <= ROUND_LIMITS.max;
 
-function load() {
+/** The round lengths stored on an earlier visit, or the defaults when there are none that fit. */
+export function storedRounds() {
   try {
     const v = JSON.parse(localStorage.getItem(STORAGE_KEYS.rounds));
     if (Array.isArray(v) && v.length === 3 && v.every(validMin)) return v;
@@ -16,7 +17,7 @@ function load() {
 }
 
 /** Minutes for rounds 1–3. */
-export let roundMin = load();
+export let roundMin = storedRounds();
 
 /** The time the three rounds add up to: a problem that takes longer has gone past the plan. */
 export const plannedTime = () => roundMin.reduce((sum, m) => sum + m, 0) * 60000;

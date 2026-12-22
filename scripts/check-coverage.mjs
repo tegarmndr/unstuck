@@ -15,15 +15,11 @@ const FULL = 100;
 const METRICS = ["lines", "branches", "functions"];
 
 const FLOORS = {
-  "alarm.js": { branches: 96.77 },
   "cards.js": { lines: 99.4, branches: 95.72 },
   "format.js": { branches: 90.9 },
   "mini.js": { lines: 98.46, branches: 98.11, functions: 90.9 },
   "render.js": { lines: 99.76, branches: 98.95 },
-  "rounds.js": { branches: 97.56 },
-  "session.js": { branches: 98.83 },
   "showcase.js": { branches: 94.28 },
-  "timer.js": { branches: 98.07 },
 };
 
 const summary = JSON.parse(readFileSync(new URL("../coverage/coverage-summary.json", import.meta.url), "utf8"));
