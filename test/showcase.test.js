@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import "./browser.js";
+import "./helpers/browser.js";
 
 const { exampleBlocks } = await import("../js/showcase.js");
 const { statsFor } = await import("../js/share.js");

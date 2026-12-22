@@ -70,8 +70,8 @@ js/cards.js       draws the share images
 js/showcase.js    the What you get popup: example results
 js/i18n.js        every piece of text the app shows, by language
 js/icons.js       button icons
-test/             tests for the timer, the saved session, the example session, the share links and the texts
-scripts/          commit checks, the link preview image, and the build that versions asset URLs for GitHub Pages
+test/             the tests: test/<name>.test.js tests js/<name>.js; test/helpers/ stands in for the browser
+scripts/          commit and test layout checks, the link preview image, and the build that versions asset URLs for GitHub Pages
 ```
 
 The modules have to be served over HTTP, not opened as files, and the mini timer needs `localhost` or
@@ -186,16 +186,26 @@ npm test
 They use Node's own test runner (20.11 or later), so there's nothing to install. CI runs them on every
 PR, and a push to `main` is only deployed if they pass.
 
+Each file in `js/` has its tests in `test/` under the same name: `js/timer.js` → `test/timer.test.js`.
+A test goes in the file of the module whose behaviour it checks, even when it goes through another
+one to get there: naming a set is in `state.test.js`, though the test presses the timer's buttons.
+`npm test` also runs `scripts/check-test-layout.mjs`, which fails when a file in `js/` has no tests
+or a test file is named after nothing. The files that don't have tests yet are listed at the top
+of that script: take a file off the list in the PR that adds its tests.
+
 | File                    | Covers                                                                  |
 | ----------------------- | ----------------------------------------------------------------------- |
-| `test/timer.test.js`    | What each button does, rounds, work and rest time                       |
+| `test/timer.test.js`    | What each button does, rounds, work and rest time, a set carrying over  |
+| `test/state.test.js`    | Time on the problem, naming and renaming sets                           |
 | `test/session.test.js`  | Keeping the session, putting it back, time away, two tabs, damaged data |
+| `test/rounds.test.js`   | What the rounds add up to                                               |
+| `test/share.test.js`    | What the share images and text say about a session                      |
 | `test/i18n.test.js`     | Every language has every text, and every text that's asked for exists   |
 | `test/format.test.js`   | Countdown and durations                                                 |
 | `test/showcase.test.js` | The example session in What you get adds up                             |
 | `test/invite.test.js`   | The links in Share Unstuck carry the address and the text               |
 
-`test/browser.js` stands in for the browser and its clock. It draws nothing, so layout, sound, the mini
+`test/helpers/browser.js` stands in for the browser and its clock. It draws nothing, so layout, sound, the mini
 timer and the share images still need a look in a real browser. When you fix a bug in the timer or the
 saved session, add a test that fails without the fix.
 

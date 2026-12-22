@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import "./browser.js";
+import "./helpers/browser.js";
 
 const { APP_URL } = await import("../js/config.js");
 const { t } = await import("../js/i18n.js");

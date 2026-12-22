@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { MIN } from "./browser.js";
+import { MIN } from "./helpers/browser.js";
 
 const { statsFor } = await import("../js/share.js");
 
