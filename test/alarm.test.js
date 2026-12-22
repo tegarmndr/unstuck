@@ -15,9 +15,15 @@ test("until the browser lets the page make sound, there's no alarm to set or sto
   assert.deepEqual([audio.contexts.length, audio.tones.length], [0, 0]);
 });
 
-test("a sound context the browser starts suspended is woken up", () => {
+test("a sound context the browser starts suspended is woken up, also under its older name", () => {
+  // Older Safari only has webkitAudioContext
+  const { AudioContext } = window;
+  delete window.AudioContext;
+  window.webkitAudioContext = AudioContext;
   audio.startSuspended = true;
   unlockAudio();
+  window.AudioContext = AudioContext;
+  delete window.webkitAudioContext;
   assert.equal(audio.contexts.length, 1);
   assert.equal(audio.contexts[0].state, "running");
 });

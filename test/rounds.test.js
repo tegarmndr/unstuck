@@ -6,6 +6,7 @@ import { freshPage, localStorage, MIN, storage } from "./helpers/browser.js";
 localStorage.setItem("unstuck-rounds", JSON.stringify([20, 10, 10]));
 const rounds = await import("../js/rounds.js");
 const { S } = await import("../js/state.js");
+const { DEFAULT_ROUND_MIN } = await import("../js/config.js");
 
 const field = (n) => document.getElementById(`r${n}`);
 const stored = () => JSON.parse(localStorage.getItem("unstuck-rounds"));
@@ -111,4 +112,14 @@ test("the panel says a bad value can't be used, and that a change waits while a 
     rounds.renderRoundsPanel(true);
     assert.equal(note(), "Changes apply from the next round.");
   }
+});
+
+test("stored lengths that can't be read or don't fit are left for the defaults", () => {
+  for (const value of ["{not json", "[20, 10]", "[20, 10, 0]", "[20, 10, 2.5]", '"20,10,10"']) {
+    localStorage.setItem("unstuck-rounds", value);
+    assert.deepEqual(rounds.storedRounds(), DEFAULT_ROUND_MIN, value);
+  }
+  localStorage.setItem("unstuck-rounds", "[20, 10, 10]");
+  storage.refuses.add("getItem");
+  assert.deepEqual(rounds.storedRounds(), DEFAULT_ROUND_MIN);
 });

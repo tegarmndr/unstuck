@@ -204,6 +204,19 @@ test("a second tab leaves the stored session alone until the first one closes", 
   assert.deepEqual([S.state, page.isSaved()], ["running", true]);
 });
 
+test("a browser without Web Locks keeps the session right away", async (t) => {
+  actions.startSession();
+  actions.startProblem();
+  page.saveSession();
+  const { locks } = navigator;
+  delete navigator.locks;
+  t.after(() => Object.defineProperty(navigator, "locks", { value: locks, configurable: true, writable: true }));
+
+  Object.assign(S, { state: "idle", blocks: [] });
+  await open();
+  assert.deepEqual([S.state, page.isSaved(), restored], ["running", true, { timeAway: false }]);
+});
+
 test("the set is still there after a refresh", async () => {
   actions.startSession();
   const { setCurrentSet } = await import("../js/state.js");

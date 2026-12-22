@@ -12,7 +12,7 @@ import {
 } from "./helpers/browser.js";
 
 const { S, doneTotal, numberOf, setCurrentSet, solvedTotal, sumBlocks, ui } = await import("../js/state.js");
-const { actions, rearmAlarm, resumeTimer } = await import("../js/timer.js");
+const { actions, rearmAlarm, resumeTimer, timesUp } = await import("../js/timer.js");
 
 const worked = () => sumBlocks("work", Date.now()) / MIN;
 const rested = () => sumBlocks("rest", Date.now()) / MIN;
@@ -30,6 +30,16 @@ test("a round runs for its length, then time is up", () => {
   pass(0.01);
   assert.equal(S.state, "timesup");
   assert.ok(isAlarmShowing());
+});
+
+test("a round's timer that fires after the round has ended changes nothing", () => {
+  actions.startSession();
+  timesUp();
+  assert.deepEqual([S.state, isAlarmShowing()], ["ready", false]);
+  actions.startProblem();
+  actions.solved();
+  timesUp();
+  assert.deepEqual([S.state, isAlarmShowing()], ["ready", false]);
 });
 
 test("seeing the solution asks first, and the round keeps running meanwhile", () => {
