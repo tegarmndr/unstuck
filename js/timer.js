@@ -82,13 +82,14 @@ export const actions = {
     requestNotifications();
     S.blocks = [workBlock(Date.now())];
     S.problemNo = 0;
+    S.set = "";
     S.state = "ready";
   },
   startProblem() {
     unlockAudio();
     openMini(); // if it is on; has to happen inside the click
     S.problemNo++;
-    openBlock().problems.push(newProblem(S.problemNo, Date.now()));
+    openBlock().problems.push(newProblem(S.problemNo, Date.now(), S.set));
     S.round = 1;
     S.ext = 0;
     startRound(roundMin[0]);
@@ -149,6 +150,7 @@ export const actions = {
     if (!confirm(t("confirm.finishSession"))) return;
     S.blocks = [];
     S.problemNo = 0;
+    S.set = "";
     S.state = "idle";
     ui.logOpen = false;
   },

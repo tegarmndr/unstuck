@@ -69,7 +69,7 @@ const { S, ui } = await import("../js/state.js");
 export function freshPage(now = START) {
   mock.timers.reset();
   mock.timers.enable({ apis: ["setTimeout", "setInterval", "Date"], now });
-  Object.assign(S, { state: "idle", blocks: [], problemNo: 0, round: 0, ext: 0, endAt: 0, roundTotal: 0, timer: null });
+  Object.assign(S, { state: "idle", blocks: [], problemNo: 0, set: "", round: 0, ext: 0, endAt: 0, roundTotal: 0, timer: null });
   Object.assign(ui, { settingsOpen: false, logOpen: false, helpOpen: false, howtoOpen: false, showcaseOpen: false, inviteOpen: false, askGiveUp: false, restored: null });
   document.body.classes.clear();
   locks.queue = [];

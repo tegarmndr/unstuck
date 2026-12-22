@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import { MIN, freshPage, isAlarmShowing, pass, prompts } from "./browser.js";
 
-const { S, doneTotal, problemTime, solvedTotal, sumBlocks, ui } = await import("../js/state.js");
+const { S, doneTotal, numberOf, problemTime, renameSet, setCurrentSet, solvedTotal, sumBlocks, ui } = await import("../js/state.js");
 const { plannedTime } = await import("../js/rounds.js");
 const { actions } = await import("../js/timer.js");
 
@@ -200,4 +200,51 @@ test("the clock counts the problem across rounds and extra time, and the session
   actions.finish();
   assert.equal(problemTime(Date.now()), null);
   assert.equal(worked(), 44);
+});
+
+test("a set goes on to the next problems, across a rest, until it's changed", () => {
+  actions.startSession();
+  setCurrentSet("black-jack");
+  actions.startProblem();
+  actions.solved();
+  actions.rest();
+  actions.backToWork();
+  actions.startProblem();
+  actions.solved();
+  setCurrentSet("card-games");
+  actions.startProblem();
+  assert.deepEqual(problems().map((p) => p.set), ["black-jack", "black-jack", "card-games"]);
+  assert.deepEqual(problems().map((p) => numberOf(p)), [1, 2, 1]);
+});
+
+test("a set typed once the problem has started counts for that problem too", () => {
+  actions.startSession();
+  actions.startProblem();
+  setCurrentSet("Chapter 3");
+  actions.solved();
+  actions.startProblem();
+  assert.deepEqual(problems().map((p) => p.set), ["Chapter 3", "Chapter 3"]);
+});
+
+test("renaming a set renames its problems, and the next ones follow if it's the latest", () => {
+  actions.startSession();
+  setCurrentSet("blak-jack");
+  actions.startProblem();
+  actions.solved();
+  renameSet([1], "black-jack");
+  actions.startProblem();
+  assert.deepEqual(problems().map((p) => p.set), ["black-jack", "black-jack"]);
+  actions.solved();
+  setCurrentSet("card-games");
+  renameSet([1, 2], "Black jack");
+  assert.equal(S.set, "card-games");
+});
+
+test("a new session starts without a set", () => {
+  actions.startSession();
+  setCurrentSet("black-jack");
+  actions.endSession();
+  actions.finishSession();
+  actions.startSession();
+  assert.equal(S.set, "");
 });
