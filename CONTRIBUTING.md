@@ -209,6 +209,7 @@ of that script: take a file off the list in the PR that adds its tests.
 | File                    | Covers                                                                  |
 | ----------------------- | ----------------------------------------------------------------------- |
 | `test/timer.test.js`    | What each button does, rounds, work and rest time, a set carrying over  |
+| `test/render.test.js`   | What the page and mini timer show in each state; the history            |
 | `test/alarm.test.js`    | The alarm's beeps, stopping them, and the time's up notification        |
 | `test/state.test.js`    | Time on the problem, naming and renaming sets                           |
 | `test/session.test.js`  | Keeping the session, putting it back, time away, two tabs, damaged data |
@@ -225,9 +226,11 @@ of that script: take a file off the list in the PR that adds its tests.
 `test/helpers/browser.js` sets up the browser for the tests: [happy-dom](https://github.com/capricorn86/happy-dom)
 with the markup of `index.html`, put back before each test with `freshPage()`, and a clock the tests
 move by hand. `test/helpers/canvas.js` gives the share images a canvas, with the app's fonts so text
-is measured as in a browser, and keeps what each image put on it. Nothing is laid out, so how the page
-and the images look, the sound and the mini timer's window still need a look in a real browser. When you fix a bug in the timer or the saved
-session, add a test that fails without the fix.
+is measured as in a browser, and keeps what each image put on it. `test/helpers/pip.js` stands in for
+the mini timer's window and the computer's light or dark setting; import it before the app's modules.
+Nothing is laid out, so how the page and the images look, the sound and the mini timer's window still
+need a look in a real browser. When you fix a bug in the timer or the saved session, add a test that
+fails without the fix.
 
 ### Coverage
 

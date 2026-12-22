@@ -1,41 +1,7 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import { freshPage, localStorage } from "./helpers/browser.js";
-
-// happy-dom has no Document Picture-in-Picture, so the window is a stand-in: a page of its own that
-// closes like the real one, telling its pagehide listeners
-const pip = { calls: [], fail: false, hold: null, windows: [] };
-class PipWindow extends EventTarget {
-  document = document.implementation.createHTMLDocument("");
-  closed = false;
-  close() {
-    this.closed = true;
-    this.dispatchEvent(new Event("pagehide"));
-  }
-}
-window.documentPictureInPicture = {
-  async requestWindow(options) {
-    pip.calls.push(options);
-    if (pip.hold) await pip.hold;
-    if (pip.fail) throw new Error("not allowed");
-    const w = new PipWindow();
-    pip.windows.push(w);
-    return w;
-  },
-};
-
-// The computer's light or dark setting, which the test can change
-const system = { matches: false, listeners: [] };
-window.matchMedia = () => ({
-  get matches() {
-    return system.matches;
-  },
-  addEventListener: (_, fn) => system.listeners.push(fn),
-});
-const systemTurns = (dark) => {
-  system.matches = dark;
-  for (const fn of system.listeners) fn();
-};
+import { freshPip, pip, settle, systemTurns } from "./helpers/pip.js";
 
 // The mini timer was off on the last visit
 localStorage.setItem("unstuck-mini", "off");
@@ -48,12 +14,11 @@ const open = () => miniModule.mini;
 const clicks = [];
 let changes = 0;
 const press = (selector) => document.querySelector(selector).dispatchEvent(new Event("click", { bubbles: true }));
-const settle = () => new Promise((resolve) => setImmediate(resolve));
 
 beforeEach(() => {
   freshPage();
   closeMini();
-  Object.assign(pip, { calls: [], fail: false, hold: null, windows: [] });
+  freshPip();
   clicks.length = 0;
   changes = 0;
   setTheme("system");
