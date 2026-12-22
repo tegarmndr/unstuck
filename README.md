@@ -95,7 +95,7 @@ cd unstuck
 python3 -m http.server 5500 --bind 127.0.0.1
 ```
 
-Then open [http://localhost:5500](http://localhost:5500). To run the tests, use `npm test` with [Node.js](https://nodejs.org) 20.11 or later.
+Then open [http://localhost:5500](http://localhost:5500). To run the tests, use `npm install` once and then `npm test`, with [Node.js](https://nodejs.org) 20.19 or later.
 
 ## Contributing
 

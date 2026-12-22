@@ -42,8 +42,13 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
-      - name: Run the tests
-        run: npm test
+          cache: npm
+      - name: Install the test tools
+        run: npm ci
+      # Runs the tests under c8, then checks coverage (scripts/check-coverage.mjs) and that test/
+      # mirrors js/ (scripts/check-test-layout.mjs)
+      - name: Run the tests and check coverage
+        run: npm run coverage
 
   deploy:
     if: github.event_name != 'pull_request'

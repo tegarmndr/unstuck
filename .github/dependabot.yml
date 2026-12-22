@@ -1,5 +1,6 @@
-# Opens a PR when an action used in .github/workflows has a new version. The actions are pinned to exact
-# commits, so nothing new runs here until such a PR is merged.
+# Opens a PR when an action used in .github/workflows, or a test tool in package.json, has a new
+# version. The actions are pinned to exact commits and the tools to package-lock.json, so nothing new
+# runs here until such a PR is merged.
 
 version: 2
 updates:
@@ -17,3 +18,17 @@ updates:
     # Makes the title a Conventional Commit: "ci(repo): bump ..."
     commit-message:
       prefix: "ci(repo)"
+
+  # The test tools (devDependencies). Nothing from npm is part of the site.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      test-tools:
+        patterns: ["*"]
+    # Makes the title a Conventional Commit: "build(repo): bump ..."
+    commit-message:
+      prefix: "build(repo)"
