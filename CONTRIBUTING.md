@@ -213,16 +213,18 @@ of that script: take a file off the list in the PR that adds its tests.
 | `test/state.test.js`    | Time on the problem, naming and renaming sets                           |
 | `test/session.test.js`  | Keeping the session, putting it back, time away, two tabs, damaged data |
 | `test/rounds.test.js`   | Round lengths: the fields, saving them, bad values, Reset, the note     |
-| `test/share.test.js`    | What the share images and text say about a session                      |
+| `test/share.test.js`    | What the images and text say; the Share, Download and Copy buttons      |
+| `test/cards.test.js`    | The share images: size, what's on them, what's cut when it's long       |
 | `test/i18n.test.js`     | Every language has every text, and every text that's asked for exists   |
 | `test/format.test.js`   | Countdown and durations                                                 |
 | `test/showcase.test.js` | The example session in What you get adds up                             |
-| `test/invite.test.js`   | The links in Share Unstuck carry the address and the text               |
+| `test/invite.test.js`   | Share Unstuck: the links, the story image, copy, share and download     |
 
 `test/helpers/browser.js` sets up the browser for the tests: [happy-dom](https://github.com/capricorn86/happy-dom)
 with the markup of `index.html`, put back before each test with `freshPage()`, and a clock the tests
-move by hand. Nothing is laid out or drawn, so how the page looks, the sound, the mini timer's window
-and the share images still need a look in a real browser. When you fix a bug in the timer or the saved
+move by hand. `test/helpers/canvas.js` gives the share images a canvas, with the app's fonts so text
+is measured as in a browser, and keeps what each image put on it. Nothing is laid out, so how the page
+and the images look, the sound and the mini timer's window still need a look in a real browser. When you fix a bug in the timer or the saved
 session, add a test that fails without the fix.
 
 ### Coverage

@@ -16,16 +16,13 @@ const METRICS = ["lines", "branches", "functions"];
 // A function the tests never call counts none of its branches, so a file with few tests can show a
 // high branch number that drops as its functions get tests: lower it in that PR and say why.
 const BELOW_TARGET = {
-  "cards.js": { lines: 17, branches: 100, functions: 3 },
   "help.js": { lines: 30, branches: 66, functions: 10 },
   "howto.js": { lines: 0, branches: 0, functions: 0 },
-  "i18n.js": { lines: 93, branches: 60, functions: 22 },
+  "i18n.js": { lines: 98, branches: 67, functions: 66 },
   "icons.js": { lines: 0, branches: 0, functions: 0 },
-  "invite.js": { lines: 46, branches: 100, functions: 36 },
   "main.js": { lines: 0, branches: 0, functions: 0 },
   "mini.js": { lines: 46, branches: 40, functions: 27 },
   "render.js": { lines: 0, branches: 0, functions: 0 },
-  "share.js": { lines: 71, branches: 100, functions: 36 },
   "showcase.js": { lines: 43, branches: 100, functions: 27 },
   "theme.js": { lines: 46, branches: 100, functions: 20 },
 };
