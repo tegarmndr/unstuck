@@ -11,6 +11,7 @@ import { icon } from "./icons.js";
 import { renderInvite } from "./invite.js";
 import { MINI_SUPPORTED, mini, miniOn } from "./mini.js";
 import { plannedTime, renderRoundsPanel, roundMin } from "./rounds.js";
+import { fillTopic } from "./share.js";
 import { renderShowcase } from "./showcase.js";
 import {
   S, doneIn, doneTotal, elapsed, extLabel, findProblem, numberOf, openBlock, openProblem, problemTime, setOf, solvedIn,
@@ -89,6 +90,7 @@ export function render() {
   renderGuide();
   renderPips();
   renderSetField();
+  fillTopic();
 
   // History and Mini timer are always there, so nothing appears out of nowhere once a session starts.
   $("summary").hidden = !ui.logOpen;

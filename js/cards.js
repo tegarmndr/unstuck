@@ -266,17 +266,49 @@ function drawSummary(ctx, p, s, top, bottom) {
   if (s.topic) drawTopic(ctx, p, s.topic, y + GAP);
 }
 
-/** Headline, work time, topic, then every problem with its result and time */
+/**
+ * The rows of the problems card: every problem, under the name of its set once sets are used. If
+ * they don't fit in `room`, the rows go to one line each; if they still don't, they're cut at a
+ * problem, leaving a row to say how many more there are.
+ */
+function problemsLayout(s, room, size) {
+  const { row, head, space } = size;
+  const items = s.sets.length
+    ? s.sets.flatMap((set, i) => [{ head: set, h: head + (i ? space : 0), space: i ? space : 0 }, ...set.problems.map((problem) => ({ problem, h: row }))])
+    : s.problems.map((problem) => ({ problem, h: row }));
+  const total = items.reduce((sum, item) => sum + item.h, 0);
+  if (total <= room) return { shown: items, more: 0, height: total };
+  const shown = [];
+  let height = row; // the "+N more" row
+  for (const item of items) {
+    if (height + item.h > room) break;
+    shown.push(item);
+    height += item.h;
+  }
+  while (shown.at(-1)?.head) height -= shown.pop().h; // a set's name with none of its problems under it
+  const more = s.problems.length - shown.filter((item) => item.problem).length;
+  return { shown, more, height };
+}
+
+const FULL = { row: 104, head: 84, space: 36 };
+const COMPACT = { row: 66, head: 76, space: 28, compact: true };
+
+/** Headline, work time, topic, then every problem with its result and time, by set if there are sets */
 function drawProblems(ctx, p, s, top, bottom) {
   const LINE = 84;
   const GAP = 44;
-  const ROW = 104;
   ctx.font = `700 70px ${SANS}`;
   const lines = wrap(ctx, headline(s), INNER);
   const headH = lines.length * LINE + GAP + 64 + (s.topic ? GAP + TOPIC : 0) + GAP;
-  const { shown, more } = fitRows(s.problems, Math.floor((bottom - top - headH) / ROW));
-  const blockH = headH + (shown.length + (more ? 1 : 0)) * ROW;
-  let y = top + Math.max(0, (bottom - top - blockH) / 2);
+  const room = bottom - top - headH;
+  let size = FULL;
+  let layout = problemsLayout(s, room, size);
+  if (layout.more) {
+    size = COMPACT;
+    layout = problemsLayout(s, room, size);
+  }
+  const { shown, more, height } = layout;
+  let y = top + Math.max(0, (bottom - top - headH - height) / 2);
 
   ctx.fillStyle = p.text;
   y = drawLines(ctx, lines, y, LINE) + GAP;
@@ -288,23 +320,64 @@ function drawProblems(ctx, p, s, top, bottom) {
   }
   y += GAP;
 
-  for (const problem of shown) {
-    ctx.fillStyle = p.line;
-    ctx.fillRect(PAD, y, INNER, 2);
-    ctx.textAlign = "right";
-    ctx.fillStyle = p.text;
-    ctx.font = `700 42px ${MONO}`;
-    ctx.fillText(problem.time, WIDTH - PAD, y + 66);
-    const timeW = ctx.measureText(problem.time).width;
-    ctx.textAlign = "left";
-    ctx.font = `600 40px ${SANS}`;
-    ctx.fillText(fit(ctx, problem.name, INNER - timeW - 40), PAD, y + 50);
-    ctx.fillStyle = problem.solved ? p.accent : p.muted;
-    ctx.font = `500 30px ${SANS}`;
-    ctx.fillText(problem.result, PAD, y + 88);
-    y += ROW;
+  for (const item of shown) {
+    if (item.head) drawSetHead(ctx, p, item.head, y + item.space, item.h - item.space);
+    else (size.compact ? drawProblemLine : drawProblemRow)(ctx, p, item.problem, y);
+    y += item.h;
   }
-  if (more) drawMore(ctx, p, more, y, 60);
+  if (more) drawMore(ctx, p, more, y, size.compact ? 46 : 60);
+}
+
+/** A problem on two lines: its name and time, and its result under them */
+function drawProblemRow(ctx, p, problem, y) {
+  ctx.fillStyle = p.line;
+  ctx.fillRect(PAD, y, INNER, 2);
+  ctx.textAlign = "right";
+  ctx.fillStyle = p.text;
+  ctx.font = `700 42px ${MONO}`;
+  ctx.fillText(problem.time, WIDTH - PAD, y + 66);
+  const timeW = ctx.measureText(problem.time).width;
+  ctx.textAlign = "left";
+  ctx.font = `600 40px ${SANS}`;
+  ctx.fillText(fit(ctx, problem.name, INNER - timeW - 40), PAD, y + 50);
+  ctx.fillStyle = problem.solved ? p.accent : p.muted;
+  ctx.font = `500 30px ${SANS}`;
+  ctx.fillText(problem.result, PAD, y + 88);
+}
+
+/** A problem on one line, when there are too many for two: name, then result and time on the right */
+function drawProblemLine(ctx, p, problem, y) {
+  const base = y + 45;
+  ctx.fillStyle = p.line;
+  ctx.fillRect(PAD, y, INNER, 2);
+  ctx.textAlign = "right";
+  ctx.fillStyle = p.text;
+  ctx.font = `700 36px ${MONO}`;
+  ctx.fillText(problem.time, WIDTH - PAD, base);
+  const timeW = ctx.measureText(problem.time).width;
+  ctx.fillStyle = problem.solved ? p.accent : p.muted;
+  ctx.font = `500 28px ${SANS}`;
+  ctx.fillText(problem.result, WIDTH - PAD - timeW - 28, base);
+  const resultW = ctx.measureText(problem.result).width;
+  ctx.textAlign = "left";
+  ctx.fillStyle = p.text;
+  ctx.font = `600 34px ${SANS}`;
+  ctx.fillText(fit(ctx, problem.name, INNER - timeW - resultW - 28 - 40), PAD, base);
+}
+
+/** A set's name, then how many problems it has and how long they took, on one line `h` high */
+function drawSetHead(ctx, p, set, y, h) {
+  const base = y + h - 26;
+  const note = `${set.note} · ${set.time}`;
+  ctx.textAlign = "right";
+  ctx.fillStyle = p.muted;
+  ctx.font = `500 30px ${SANS}`;
+  ctx.fillText(note, WIDTH - PAD, base);
+  const noteW = ctx.measureText(note).width;
+  ctx.textAlign = "left";
+  ctx.fillStyle = set.other ? p.muted : p.accent;
+  ctx.font = `700 40px ${SANS}`;
+  ctx.fillText(fit(ctx, set.name, INNER - noteW - 40), PAD, base);
 }
 
 /** Headline, work time, topic, a bar of the work and rest blocks to scale, then the blocks in order */
