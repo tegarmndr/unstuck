@@ -10,6 +10,7 @@ const KEY = STORAGE_KEYS.session;
 const VERSION = 1; // of the stored shape; a session stored in another one is ignored
 const SAVE_EVERY = 5000; // how closely we know when the page was last open
 const AWAY_LIMIT = 30 * 60000;
+const SESSION_LIMIT = 6 * 60 * 60000; // away longer than this and the page starts over, without the session
 
 let keeper = false; // this tab is the one that keeps the session
 let saved = false;
@@ -96,11 +97,20 @@ function takeOutTimeAway(session, seenAt, now) {
   return true;
 }
 
-/** Puts the stored session back, if there is one. `onRestore` is told whether time away was taken out. */
+/**
+ * Puts the stored session back, if there is one. `onRestore` is told whether time away was taken out,
+ * or, when the page was last open too long ago to go on (another day, most likely), that the session
+ * was cleared instead, so a new one starts from the beginning.
+ */
 function restore(onRestore) {
   const stored = load();
   if (!stored) return;
   const { version, seenAt, ...session } = stored;
+  if (Date.now() - seenAt > SESSION_LIMIT) {
+    localStorage.removeItem(KEY);
+    onRestore({ expired: true });
+    return;
+  }
   const timeAway = takeOutTimeAway(session, seenAt, Date.now());
   Object.assign(S, session);
   resumeTimer();

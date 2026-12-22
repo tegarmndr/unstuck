@@ -40,7 +40,8 @@ export function markHelpSeen() {
 
 /** What to know right after a session was put back, or "". */
 function restoredText() {
-  const { timeAway } = ui.restored;
+  const { timeAway, expired } = ui.restored;
+  if (expired) return t("restored.expired");
   if (S.state === "running") return t(timeAway ? "restored.runningAway" : "restored.running");
   return timeAway ? t("restored.away") : "";
 }
