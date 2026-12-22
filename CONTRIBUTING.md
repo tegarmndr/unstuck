@@ -244,15 +244,13 @@ fails without the fix.
 run by the tests, and a file no test loads counts as 0%. The table it prints shows the lines no test
 reaches, and `coverage/index.html` shows them in the code.
 
-A few files aren't at 100% yet. `FLOORS` at the top of the script keeps the coverage each has now:
+A new file needs 100% too, from the PR that adds it. A file can only be let off with a floor in
+`FLOORS` at the top of the script, and a reason in the PR, like code a test can't reach in happy-dom.
+It may not go below its floor, and when tests take it higher the check fails until the floor is
+raised to match, in the same PR. A file that reaches 100% leaves the list.
 
-- It may not go below its floor.
-- When tests take it higher, the check fails until you raise the floor to the new number, in the
-  same PR. A file that reaches 100% leaves the list.
-- A new file starts at 100%, from the PR that adds it.
-
-So coverage only stays the same or goes up. Lowering a floor needs a reason in the PR, like a function
-tested for the first time whose branches now count. Removing tested code isn't one.
+So coverage only stays the same or goes up. A test that only runs lines, without checking what they
+do, doesn't count as covering them.
 
 CI also sends the coverage to [Codecov](https://app.codecov.io/github/tegarmndr/unstuck) (`codecov.yml`),
 which compares each PR with `main` and adds a check and a comment to it:
@@ -260,7 +258,7 @@ which compares each PR with `main` and adds a check and a comment to it:
 - **codecov/patch**: every line the PR adds or changes is run by the tests.
 
 `codecov.yml` also asks for **codecov/project** (the whole project against `main`), but Codecov only
-posts it on its paid plans. On the free Developer plan the floors above do that job.
+posts it on its paid plans. On the free Developer plan the 100% bar above does that job.
 
 ## Releasing
 
