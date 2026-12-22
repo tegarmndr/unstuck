@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { beforeEach, test } from "node:test";
 import { freshPage, localStorage, storage } from "./helpers/browser.js";
 
-const { applyStatic, currentLanguage, LANGUAGES, locale, onLanguageChange, setLanguage, startingLanguage, STRINGS, t } =
+const { currentLanguage, LANGUAGES, locale, onLanguageChange, setLanguage, startingLanguage, STRINGS, t } =
   await import("../js/i18n.js");
 const { en } = STRINGS;
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
@@ -124,17 +124,11 @@ test("a pick that can't be stored still changes the language", () => {
   assert.equal(currentLanguage(), "id");
 });
 
-test("the text in another window, like the mini timer, can be filled in too", () => {
-  const root = document.createElement("div");
-  root.innerHTML =
-    '<b data-i18n="btn.startSession"></b><input data-i18n-attr="placeholder:share.topicPlaceholder;title:btn.startSession">';
+test("an element can take its text for more than one attribute", () => {
   setLanguage("id", { remember: false });
-  applyStatic(root);
-  const input = root.querySelector("input");
-  assert.deepEqual(
-    [root.querySelector("b").textContent, input.placeholder, input.title],
-    ["Mulai sesi", "Contoh: Trigonometri", "Mulai sesi"],
-  );
+  const dark = document.querySelector('[data-theme-choice="dark"][data-i18n-attr]');
+  assert.equal(dark.getAttribute("aria-label"), STRINGS.id["theme.dark"]);
+  assert.equal(dark.getAttribute("title"), STRINGS.id["theme.dark"]);
 });
 
 test("a text fills in its placeholders, and leaves the ones it isn't given", () => {
