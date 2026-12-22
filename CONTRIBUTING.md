@@ -215,7 +215,7 @@ of that script: take a file off the list in the PR that adds its tests.
 | `test/rounds.test.js`   | Round lengths: the fields, saving them, bad values, Reset, the note     |
 | `test/share.test.js`    | What the images and text say; the Share, Download and Copy buttons      |
 | `test/cards.test.js`    | The share images: size, what's on them, what's cut when it's long       |
-| `test/i18n.test.js`     | Every language has every text, and every text that's asked for exists   |
+| `test/i18n.test.js`     | Every text in every language; picking one; plurals and other numbers    |
 | `test/format.test.js`   | Countdown and durations                                                 |
 | `test/showcase.test.js` | The example session in What you get adds up                             |
 | `test/invite.test.js`   | Share Unstuck: the links, the story image, copy, share and download     |

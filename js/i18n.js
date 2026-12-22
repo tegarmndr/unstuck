@@ -696,14 +696,16 @@ function browserLanguage() {
   return preferred.some((l) => /^(id|in)\b/i.test(l)) ? "id" : "en";
 }
 
-// The language the visitor picked, or the browser's until they pick one. Only a pick is stored.
-let lang = (() => {
+/** The language the visitor picked, or the browser's until they pick one. Only a pick is stored. */
+export function startingLanguage() {
   try {
     const picked = localStorage.getItem(STORAGE_KEY);
     if (LANGUAGES.includes(picked)) return picked;
   } catch {}
   return browserLanguage();
-})();
+}
+
+let lang = startingLanguage();
 export const currentLanguage = () => lang;
 
 const listeners = [];

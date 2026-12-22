@@ -18,7 +18,6 @@ const METRICS = ["lines", "branches", "functions"];
 const BELOW_TARGET = {
   "help.js": { lines: 30, branches: 66, functions: 10 },
   "howto.js": { lines: 0, branches: 0, functions: 0 },
-  "i18n.js": { lines: 98, branches: 67, functions: 66 },
   "icons.js": { lines: 0, branches: 0, functions: 0 },
   "main.js": { lines: 0, branches: 0, functions: 0 },
   "mini.js": { lines: 46, branches: 40, functions: 27 },
