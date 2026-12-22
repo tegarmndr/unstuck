@@ -44,6 +44,8 @@ In Chrome and Edge, a small window opens when you start the timer. It stays in v
 
 See how long each problem took, which round you solved it in, and which ones needed the solution. Give them names so you can find them again.
 
+Working through a set, like a chapter or an exercise with several parts? Type its name in **Problem set**. Each part gets its own timer, and the history and the share images list them under the set's name.
+
 <img src="docs/history.png" width="520" alt="A session summary with five named problems, their results and times">
 
 ### Images to share
