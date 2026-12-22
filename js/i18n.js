@@ -335,7 +335,9 @@ const en = {
   "howto.noAlarm":
     "<b>No alarm:</b> check that the tab isn't muted. After a refresh, click the page once so your browser lets it play sound.",
   "howto.noNotification": "<b>No notification:</b> allow notifications for this site in your browser's settings.",
-  "howto.noMini": "<b>No mini timer:</b> it needs Chrome or Edge on a computer. Press <b>Mini timer</b> below the timer to open it.",
+  "howto.noMini": "<b>No mini timer:</b> it needs Chrome or Edge on a computer. Press <b>Mini timer</b> below the timer to turn it on.",
+  "howto.miniTabs":
+    "<b>The mini timer doesn't open when you switch tabs:</b> browsers only let it open after a click on this page. Leave it open: it stays on top of other apps.",
 };
 
 const id = {
@@ -644,7 +646,9 @@ const id = {
   "howto.noAlarm":
     "<b>Alarm tidak berbunyi:</b> pastikan tab-nya tidak dibisukan. Setelah memuat ulang halaman, klik halamannya sekali supaya browser mengizinkan suara.",
   "howto.noNotification": "<b>Notifikasi tidak muncul:</b> izinkan notifikasi untuk situs ini di pengaturan browser.",
-  "howto.noMini": "<b>Timer mini tidak muncul:</b> timer mini butuh Chrome atau Edge di komputer. Tekan <b>Timer mini</b> di bawah timer untuk membukanya.",
+  "howto.noMini": "<b>Timer mini tidak muncul:</b> timer mini butuh Chrome atau Edge di komputer. Tekan <b>Timer mini</b> di bawah timer untuk mengaktifkannya.",
+  "howto.miniTabs":
+    "<b>Timer mini tidak muncul saat pindah tab:</b> browser hanya mengizinkannya terbuka setelah kamu mengklik halaman ini. Biarkan tetap terbuka, karena ia selalu tampil di atas aplikasi lain.",
 };
 
 export const STRINGS = { en, id };
