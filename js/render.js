@@ -91,7 +91,11 @@ export function render() {
   $("summary").classList.toggle("empty", S.blocks.length === 0);
   $("logBtn").setAttribute("aria-expanded", String(ui.logOpen));
   $("miniWrap").hidden = !MINI_SUPPORTED;
-  document.querySelector('[data-action="toggleMini"]').setAttribute("aria-pressed", String(miniOn));
+  document.querySelector('[data-action="toggleMini"]').setAttribute("aria-checked", String(miniOn));
+  $("miniState").textContent = t(miniOn ? "bar.miniOn" : "bar.miniOff");
+  // On but closed while a problem or rest is on: say how to get it back, or it looks broken.
+  // Not before the first problem: Start timer opens it then.
+  $("miniNote").hidden = !(miniOn && !mini && !["idle", "ready", "done"].includes(S.state));
 
   if (mini) {
     const d = mini.document;

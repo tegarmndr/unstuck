@@ -55,7 +55,7 @@ const howtoHtml = () => `
     ${fold("howto.miniTitle", "help.knowMini", "howto.miniButtons")}
     ${fold("howto.settingsTitle", "howto.settingsRounds", "howto.settingsLook")}
     ${fold("howto.leaveTitle", "help.knowTab", "howto.away", "howto.oneTab")}
-    ${fold("howto.troubleTitle", "howto.noAlarm", "howto.noNotification", "howto.noMini")}
+    ${fold("howto.troubleTitle", "howto.noAlarm", "howto.noNotification", "howto.noMini", "howto.miniTabs")}
   </div>`;
 
 const render = () => ($("howtoBody").innerHTML = howtoHtml());

@@ -95,11 +95,13 @@
       <span data-i18n="bar.log">History</span>
     </button>
     <div class="mini" id="miniWrap" hidden>
-      <button type="button" data-action="toggleMini" aria-pressed="false">
+      <button type="button" data-action="toggleMini" role="switch" aria-checked="false">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="5" rx="1"/></svg>
         <span data-i18n="bar.mini">Mini timer</span>
+        <span class="mini-state" id="miniState" aria-hidden="true"></span>
       </button>
     </div>
+    <p class="mini-note" id="miniNote" data-i18n="bar.miniClosed" hidden>The mini timer is closed. Click anywhere on this page to show it again.</p>
     </div>
   </div>
 
