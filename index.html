@@ -68,7 +68,7 @@
     <section class="card main">
       <div class="topline">
         <span><span data-i18n="top.session">Session</span> <strong class="mono" id="session">00:00:00</strong><span id="sessionNote"></span></span>
-        <span id="problemWrap"><span id="problemLabel">Timer not started</span><strong class="mono" id="problemClock"></strong></span>
+        <span id="problemWrap"><span class="set-name" id="setName"></span><span id="problemLabel">Timer not started</span><strong class="mono" id="problemClock"></strong></span>
       </div>
       <div class="ring">
         <svg width="248" height="248" viewBox="0 0 248 248" aria-hidden="true">
@@ -81,6 +81,12 @@
         </div>
       </div>
       <div class="pips" id="pips"></div>
+      <!-- The set the problems go in, like a chapter; optional, and it stays until it's changed -->
+      <label class="set-field" id="setField" for="setInput" hidden>
+        <span data-i18n="set.label">Set</span>
+        <input type="text" id="setInput" maxlength="40" placeholder="Optional, e.g. Chapter 3" data-i18n-attr="placeholder:set.placeholder"
+          autocomplete="off" spellcheck="false" enterkeyhint="done">
+      </label>
       <div class="actions" id="actions"></div>
       <p class="guide" id="guide" aria-live="polite"></p>
     </section>

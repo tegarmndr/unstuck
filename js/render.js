@@ -12,7 +12,10 @@ import { renderInvite } from "./invite.js";
 import { MINI_SUPPORTED, mini, miniOn } from "./mini.js";
 import { plannedTime, renderRoundsPanel, roundMin } from "./rounds.js";
 import { renderShowcase } from "./showcase.js";
-import { S, doneIn, doneTotal, elapsed, extLabel, findProblem, openBlock, problemTime, solvedIn, solvedTotal, sumBlocks, tally, ui } from "./state.js";
+import {
+  S, doneIn, doneTotal, elapsed, extLabel, findProblem, numberOf, openBlock, openProblem, problemTime, setOf, solvedIn,
+  solvedTotal, sumBlocks, tally, ui,
+} from "./state.js";
 import { timesUp } from "./timer.js";
 
 /** 24-hour "16:54:47" in every language (some locales would use dots). */
@@ -85,6 +88,7 @@ export function render() {
   $("actions").innerHTML = buttonsFor(false);
   renderGuide();
   renderPips();
+  renderSetField();
 
   // History and Mini timer are always there, so nothing appears out of nowhere once a session starts.
   $("summary").hidden = !ui.logOpen;
@@ -106,9 +110,22 @@ export function render() {
   tick();
 }
 
+const inProblem = () => ["running", "timesup", "solution"].includes(S.state);
+
+/** Between problems and during one: the set can be typed before a problem, or once it has started. */
+function renderSetField() {
+  const field = $("setField");
+  field.hidden = !(S.state === "ready" || inProblem());
+  const input = $("setInput");
+  if (input !== document.activeElement && input.value !== S.set) input.value = S.set;
+}
+
+/** The set of the problem being worked on, or "" between problems and when it's in none. */
+const openSet = () => (inProblem() ? setOf(openProblem()) : "");
+
 /** Countdown text, label under it, ring fill (0–1) and the label above the ring, for the current state. */
 function timerView(now) {
-  const problem = t("top.problem", { problem: S.problemNo });
+  const problem = inProblem() ? t("top.problem", { problem: numberOf(openProblem()) }) : "";
   switch (S.state) {
     case "idle":
       return { cd: mmss(roundMin[0] * 60000), phase: t("phase.notStarted"), frac: 1, label: t("top.noProblem") };
@@ -174,6 +191,9 @@ export function tick() {
   $("session").textContent = hms(work);
   $("sessionNote").textContent = S.state === "rest" ? t("top.paused") : "";
   $("problemClock").textContent = problem === null ? "" : hms(problem);
+  const set = openSet();
+  $("setName").textContent = set ? `${set} · ` : "";
+  $("setName").title = set;
   $("problemWrap").classList.toggle("over", over);
 
   const v = timerView(now);
@@ -222,21 +242,71 @@ function tickMini(v, work, problem, over) {
   d.body.classList.toggle("lastmin", document.body.classList.contains("lastmin"));
 }
 
-/** The problems of a work block: a name you can type over, how it ended and how long it took. */
-function problemRows(block) {
-  if (!block.problems?.length) return "";
-  const rows = block.problems.map((p) => {
-    const result = t(p.end === null ? "log.inRound" : p.solved ? "log.solvedInRound" : "log.usedSolution", { round: p.round });
-    return `<li>
+/** A block's problems in runs of the same set, in the order they were worked on. */
+function runsOf(problems) {
+  const runs = [];
+  for (const p of problems) {
+    const run = runs.at(-1);
+    if (run && run.set === setOf(p)) run.problems.push(p);
+    else runs.push({ set: setOf(p), problems: [p] });
+  }
+  return runs;
+}
+
+const usesSets = () => S.blocks.some((b) => b.problems?.some((p) => setOf(p)));
+
+/** A name you can type over, how it ended and how long it took. */
+function problemRow(p) {
+  const n = numberOf(p);
+  const result = t(p.end === null ? "log.inRound" : p.solved ? "log.solvedInRound" : "log.usedSolution", { round: p.round });
+  return `<li>
       <label class="problem-name" title="${t("log.rename")}">
-        <input type="text" data-problem="${p.n}" maxlength="${PROBLEM_NAME_MAX}" placeholder="${t("log.problem", { n: p.n })}"
-          aria-label="${t("log.nameOf", { n: p.n })}" autocomplete="off" spellcheck="false">${icon("pencil")}
+        <input type="text" data-problem="${p.n}" maxlength="${PROBLEM_NAME_MAX}" placeholder="${t("log.problem", { n })}"
+          aria-label="${t("log.nameOf", { n })}" autocomplete="off" spellcheck="false">${icon("pencil")}
       </label>
       <span class="muted">${result}</span><span class="mono" data-dur></span>
     </li>`;
-  });
-  return `<ul class="problems">${rows.join("")}</ul>`;
 }
+
+/**
+ * The set's name over its problems, which you can type over to rename the set for all of them. Once
+ * any problem has a set, problems without one get a heading too, so they don't look like part of the
+ * set above them, and so they can be put in one.
+ */
+function setHead(run, alone) {
+  const done = run.problems.filter((p) => p.end !== null);
+  const solved = done.filter((p) => p.solved).length;
+  const ns = run.problems.map((p) => p.n).join(" ");
+  // Alone in its block, the set's count and time would only repeat the block's
+  const totals = alone ? "<span></span><span></span>" : `<span class="muted">${tally(done.length, solved)}</span><span class="mono" data-dur></span>`;
+  return `<li class="set-head">
+      <label class="problem-name" title="${t("log.renameSet")}">
+        <input type="text" data-set="${ns}" maxlength="${PROBLEM_NAME_MAX}" placeholder="${t("log.noSet")}"
+          aria-label="${t("log.setName")}" autocomplete="off" spellcheck="false">${icon("pencil")}
+      </label>
+      ${totals}
+    </li>`;
+}
+
+/** The problems of a work block, under the name of their set once sets are used. */
+function problemRows(block) {
+  if (!block.problems?.length) return "";
+  if (!usesSets()) return `<ul class="problems">${block.problems.map(problemRow).join("")}</ul>`;
+  const runs = runsOf(block.problems);
+  const rows = runs.map(
+    (run) => `${setHead(run, runs.length === 1)}<li class="set-problems"><ul>${run.problems.map(problemRow).join("")}</ul></li>`,
+  );
+  return `<ul class="problems sets">${rows.join("")}</ul>`;
+}
+
+/** What each [data-dur] in a block's rows shows, in the order drawn: the block, then each set heading and problem. */
+function timedIn(block) {
+  if (!block.problems?.length || !usesSets()) return [block, ...(block.problems ?? [])];
+  const runs = runsOf(block.problems);
+  return [block, ...runs.flatMap((run) => (runs.length === 1 ? run.problems : [{ run }, ...run.problems]))];
+}
+
+const durationOf = (x, now) => (x.run ? x.run.problems.reduce((sum, p) => sum + elapsed(p, now), 0) : elapsed(x, now));
 
 let shownRows = "";
 
@@ -246,11 +316,13 @@ let shownRows = "";
  */
 function renderRows(html) {
   if (html === shownRows) return;
-  const typing = document.activeElement?.closest("#rows [data-problem]");
+  const typing = document.activeElement?.closest("#rows [data-problem], #rows [data-set]");
   const cursor = typing && [typing.selectionStart, typing.selectionEnd];
   $("rows").innerHTML = shownRows = html;
   if (!typing) return;
-  const input = $("rows").querySelector(`[data-problem="${typing.dataset.problem}"]`);
+  const input = $("rows").querySelector(
+    typing.dataset.problem ? `[data-problem="${typing.dataset.problem}"]` : `[data-set="${typing.dataset.set}"]`,
+  );
   if (!input) return;
   input.value = typing.value;
   input.focus({ preventScroll: true });
@@ -284,13 +356,14 @@ function renderSummary(now) {
     .join("");
   renderRows(html);
 
-  // Durations and names are filled in after, in the order drawn: each block, then its problems
-  const timed = S.blocks.flatMap((b) => [b, ...(b.problems ?? [])]);
+  // Durations and names are filled in after, in the order drawn: each block, then its sets and problems
+  const timed = S.blocks.flatMap(timedIn);
   $("rows").querySelectorAll("[data-dur]").forEach((el, i) => {
-    el.textContent = hms(elapsed(timed[i], now));
+    el.textContent = hms(durationOf(timed[i], now));
   });
-  $("rows").querySelectorAll("[data-problem]").forEach((input) => {
-    const { name } = findProblem(Number(input.dataset.problem));
-    if (input !== document.activeElement && input.value !== name) input.value = name;
-  });
+  const fill = (input, value) => {
+    if (input !== document.activeElement && input.value !== value) input.value = value;
+  };
+  $("rows").querySelectorAll("[data-problem]").forEach((input) => fill(input, findProblem(Number(input.dataset.problem)).name));
+  $("rows").querySelectorAll("[data-set]").forEach((input) => fill(input, setOf(findProblem(Number(input.dataset.set.split(" ")[0])))));
 }

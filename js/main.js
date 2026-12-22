@@ -7,7 +7,7 @@ import { configureMini } from "./mini.js";
 import { render, tick } from "./render.js";
 import { onRoundCommit, onRoundInput, renderFields } from "./rounds.js";
 import { initSession, isSaved, saveSession } from "./session.js";
-import { S, findProblem, ui } from "./state.js";
+import { S, findProblem, renameSet, setCurrentSet, ui } from "./state.js";
 import { initShare, setShareFormat, shareActions } from "./share.js";
 import { initShowcase } from "./showcase.js";
 import { palette, setPalette, setTheme, theme } from "./theme.js";
@@ -61,8 +61,23 @@ $("rows").addEventListener("input", (e) => {
   problem.name = e.target.value.trim();
   saveSession();
 });
+// Renaming a set there: only once it's done, as it can join or split the sets around it.
+$("rows").addEventListener("change", (e) => {
+  if (!e.target.dataset.set) return;
+  renameSet(e.target.dataset.set.split(" ").map(Number), e.target.value.trim());
+  update();
+});
 $("rows").addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.isComposing && e.target.matches("[data-problem]")) e.target.blur();
+  if (e.key === "Enter" && !e.isComposing && e.target.matches("[data-problem], [data-set]")) e.target.blur();
+});
+
+// The set the problems go in: saved as you type, and Enter finishes.
+$("setInput").addEventListener("input", (e) => {
+  setCurrentSet(e.target.value.trim());
+  saveSession();
+});
+$("setInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.isComposing) e.target.blur();
 });
 
 // Ask before leaving while a round runs, as its alarm can't ring then, or if the session would be lost.

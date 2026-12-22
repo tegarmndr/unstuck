@@ -434,6 +434,29 @@ button.link:active {
   font-weight: 500;
 }
 
+/* "black-jack · Problem 2 · 00:03:12": a long set name is cut short, the problem and its time never are */
+#problemWrap {
+  display: flex;
+  min-width: 0;
+  margin-left: 12px;
+  white-space: nowrap;
+}
+
+.topline > span:first-child {
+  flex: none;
+}
+
+/* As a flex item, a span would lose its trailing space ("Problem 4 ·00:03:49") */
+#problemWrap > span {
+  white-space: pre;
+}
+
+.set-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* The problem has taken longer than its three rounds were planned for */
 .topline .over,
 .topline .over strong {
@@ -536,6 +559,40 @@ button.link:active {
   border-color: var(--hint);
   background: var(--hint);
   color: var(--on-hint);
+}
+
+/* The set the problems go in, between the round chips and the buttons */
+.set-field {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.set-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-sunken);
+  color: var(--text);
+  font: 400 14px var(--sans);
+  text-overflow: ellipsis;
+}
+
+.set-field input::placeholder {
+  color: var(--muted);
+}
+
+.set-field input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 
 /* Buttons */
@@ -1036,6 +1093,28 @@ footer a:focus-visible,
   flex: none;
   width: 13px;
   height: 13px;
+}
+
+/* Once sets are used: each set's name, its count and time, with its problems indented under it */
+.problems .set-head .problem-name input {
+  font-weight: 600;
+}
+
+.problems .set-head .problem-name input::placeholder {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.problems .set-problems {
+  display: block;
+}
+
+.problems .set-problems ul {
+  margin: 0;
+  padding: 0 0 4px 14px;
+  border-left: 2px solid var(--line);
+  margin-left: 0;
+  list-style: none;
 }
 
 /* On phones the result goes under the name, which then gets the room; 16px stops iOS zooming in */
