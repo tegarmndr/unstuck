@@ -42,8 +42,8 @@ test("time away from the page isn't work", () => {
 
 test("each finished problem has its name or number, its result and its time", () => {
   assert.deepEqual(statsFor(session(), "", NOW).problems, [
-    { name: "Two sum", solved: true, result: "Solved · round 2", time: "20m" },
-    { name: "Problem 2", solved: false, result: "With solution", time: "30m" },
+    { name: "Two sum", set: "", solved: true, result: "Solved · round 2", time: "20m" },
+    { name: "Problem 2", set: "", solved: false, result: "With solution", time: "30m" },
   ]);
 });
 
@@ -65,6 +65,50 @@ test("a session of one short block still shows that block", () => {
 
 test("an empty session is dated now and has nothing in it", () => {
   assert.deepEqual(statsFor([], "", NOW), {
-    date: NOW, work: 0, done: 0, solved: 0, withSolution: 0, topic: "", problems: [], blocks: [],
+    date: NOW, work: 0, done: 0, solved: 0, withSolution: 0, topic: "", problems: [], sets: [], blocks: [],
   });
+});
+
+/** A set, a rest, the same set again, a problem in none, then another set. */
+const withSets = () => [
+  work(at(9, 0), at(9, 30), [
+    problem(1, at(9, 0), at(9, 10), { set: "black-jack", name: "value_of_card", solved: true }),
+    problem(2, at(9, 10), at(9, 30), { set: "black-jack" }),
+  ]),
+  rest(at(9, 30), at(9, 40)),
+  work(at(9, 40), null, [
+    problem(3, at(9, 40), at(9, 45), { set: "black-jack", solved: true }),
+    problem(4, at(9, 45), at(9, 50), { solved: true }),
+    problem(5, at(9, 50), at(10, 0), { set: "card-games", solved: true }),
+    problem(6, at(10, 0), null, { set: "card-games" }),
+  ]),
+];
+
+test("without sets there are no groups", () => {
+  assert.deepEqual(statsFor(session(), "", NOW).sets, []);
+});
+
+test("problems are numbered from 1 in each set", () => {
+  assert.deepEqual(statsFor(withSets(), "", NOW).problems.map((p) => p.name), [
+    "value_of_card", "Problem 2", "Problem 3", "Problem 1", "Problem 1",
+  ]);
+});
+
+test("finished problems are grouped by set across rests, with the ones in none last", () => {
+  assert.deepEqual(
+    statsFor(withSets(), "", NOW).sets.map(({ name, other, note, time, problems }) => [name, other, note, time, problems.length]),
+    [
+      ["black-jack", false, "3 problems", "35m", 3],
+      ["card-games", false, "1 problem", "10m", 1],
+      ["Other problems", true, "1 problem", "5m", 1],
+    ],
+  );
+});
+
+test("the timeline says which sets each block worked on", () => {
+  assert.deepEqual(statsFor(withSets(), "", NOW).blocks.map((b) => b.note), [
+    "09:00 – 09:30 · 2 problems · black-jack",
+    "09:30 – 09:40",
+    "09:40 – 10:30 · 3 problems · black-jack, card-games",
+  ]);
 });
