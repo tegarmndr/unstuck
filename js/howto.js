@@ -28,7 +28,7 @@ const howtoHtml = () => `
   </section>
   <section class="sec">
     <h3>${t("howto.workTitle")}</h3>
-    <ol class="steps">${items("howto.startSession", "howto.startTimer", "howto.solved", "howto.giveUp")}</ol>
+    <ol class="steps">${items("howto.startSession", "howto.sets", "howto.startTimer", "howto.solved", "howto.giveUp")}</ol>
   </section>
   <section class="sec">
     <h3>${t("howto.alarmTitle")}</h3>
@@ -51,7 +51,7 @@ const howtoHtml = () => `
   </section>
   <div class="folds">
     ${fold("howto.shareTitle", "howto.shareTopic", "howto.shareImage", "howto.shareSend", "howto.shareDone", "help.knowShare")}
-    ${fold("help.logTitle", "help.logProblems", "howto.names", "help.logSolved", "help.logWithSolution")}
+    ${fold("help.logTitle", "help.logProblems", "howto.names", "help.logSets", "help.logSolved", "help.logWithSolution")}
     ${fold("howto.miniTitle", "help.knowMini", "howto.miniButtons")}
     ${fold("howto.settingsTitle", "howto.settingsRounds", "howto.settingsLook")}
     ${fold("howto.leaveTitle", "help.knowTab", "howto.away", "howto.oneTab")}
