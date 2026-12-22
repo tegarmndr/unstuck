@@ -742,12 +742,12 @@ export function t(key, vars = {}) {
 /** Locale for dates and times, e.g. "en-GB". */
 export const locale = () => t("locale");
 
-/** Fills in the static text in the page (or in another root, like the mini timer). */
-export function applyStatic(root = document) {
-  root.querySelectorAll("[data-i18n]").forEach((el) => {
+/** Fills in the static text in the page. */
+function applyStatic() {
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
     el.textContent = t(el.dataset.i18n);
   });
-  root.querySelectorAll("[data-i18n-attr]").forEach((el) => {
+  document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
     for (const pair of el.dataset.i18nAttr.split(";")) {
       const [attr, key] = pair.split(":");
       el.setAttribute(attr, t(key));
