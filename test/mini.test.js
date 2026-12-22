@@ -32,10 +32,11 @@ test("off from the last visit, and nothing happens until something is configured
   await openMini();
   assert.equal(pip.calls.length, 0, "off, so it doesn't open");
 
-  // Turned on before the page configured it: opening and closing still work
+  // Turned on before the page configured it: opening, a click in it and closing still work
   toggleMini();
   await settle();
   assert.ok(open());
+  open().document.body.dispatchEvent(new Event("click", { bubbles: true }));
   open().close();
   assert.equal(open(), null);
 });
@@ -216,4 +217,14 @@ test("it doesn't come back outside a session, when it's off, or from its own but
   assert.equal(pip.calls.length, 0, "it's off");
   toggleMini();
   await settle();
+});
+
+test("on unless it was turned off, also when storage can't be read", () => {
+  localStorage.setItem("unstuck-mini", "off");
+  assert.equal(miniModule.storedMiniOn(), false);
+  localStorage.removeItem("unstuck-mini");
+  assert.equal(miniModule.storedMiniOn(), true);
+  localStorage.setItem("unstuck-mini", "off");
+  storage.refuses.add("getItem");
+  assert.equal(miniModule.storedMiniOn(), true);
 });

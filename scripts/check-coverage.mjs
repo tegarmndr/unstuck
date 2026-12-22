@@ -17,7 +17,6 @@ const METRICS = ["lines", "branches", "functions"];
 const FLOORS = {
   "cards.js": { lines: 99.4, branches: 95.72 },
   "format.js": { branches: 90.9 },
-  "mini.js": { lines: 98.46, branches: 98.11, functions: 90.9 },
   "render.js": { lines: 99.76, branches: 98.95 },
   "showcase.js": { branches: 94.28 },
 };
