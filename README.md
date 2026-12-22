@@ -46,13 +46,13 @@ See how long each problem took, which round you solved it in, and which ones nee
 
 Working through a set, like a chapter or an exercise with several parts? Type its name in **Problem set**. Each part gets its own timer, and the history and the share images list them under the set's name.
 
-<img src="docs/history.png" width="520" alt="A session summary with five named problems, their results and times">
+<img src="docs/history.png" width="520" alt="A session summary with five named problems in two sets, their results and times">
 
 ### Images to share
 
 Share a session as a summary, a list of problems or a timeline. The images are made in your browser and nothing is uploaded.
 
-![The three share images: summary, problems and timeline](docs/share.webp)
+![The three share images: summary, problems grouped by set, and timeline](docs/share.webp)
 
 ### Five colours, light and dark
 
