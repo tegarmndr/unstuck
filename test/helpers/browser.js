@@ -34,6 +34,73 @@ const define = (target, name, value) =>
 define(navigator, "languages", ["en"]);
 define(navigator, "locks", locks);
 
+/**
+ * Web Audio, as far as the alarm uses it. `tones` lists every beep started, with its time and pitch;
+ * `buses` the outputs the alarm connected, each one `disconnected` once it's been silenced. Set
+ * `fail` to have the browser refuse to make sound.
+ */
+export const audio = { fail: false, startSuspended: false, tones: [], buses: [], contexts: [] };
+
+class AudioNode {
+  connect(node) {
+    if (node instanceof Destination) audio.buses.push(this);
+    return node;
+  }
+  disconnect() {
+    this.disconnected = true;
+  }
+}
+class Destination extends AudioNode {}
+class Gain extends AudioNode {
+  gain = { value: 1, setValueAtTime() {}, exponentialRampToValueAtTime() {} };
+}
+class Oscillator extends AudioNode {
+  frequency = { value: 0 };
+  start(at) {
+    audio.tones.push({ at, pitch: this.frequency.value });
+  }
+  stop() {}
+}
+define(
+  globalThis,
+  "AudioContext",
+  class {
+    currentTime = 0;
+    destination = new Destination();
+    constructor() {
+      if (audio.fail) throw new Error("No sound here");
+      this.state = audio.startSuspended ? "suspended" : "running";
+      audio.contexts.push(this);
+    }
+    resume() {
+      this.state = "running";
+    }
+    createGain = () => new Gain();
+    createOscillator = () => new Oscillator();
+  },
+);
+
+/** Notifications: `permission` is what the visitor answered, `shown` what the page put up. */
+export const notifications = { asked: 0, fail: false, shown: [] };
+define(
+  globalThis,
+  "Notification",
+  class {
+    static permission = "default";
+    static requestPermission() {
+      notifications.asked++;
+    }
+    constructor(title, options) {
+      if (notifications.fail) throw new Error("Not allowed here");
+      Object.assign(this, { title, options, closed: false });
+      notifications.shown.push(this);
+    }
+    close() {
+      this.closed = true;
+    }
+  },
+);
+
 /** The answer to the next prompts; `asked` collects their texts. */
 export const prompts = { answer: true, asked: [] };
 define(globalThis, "confirm", (text) => {
@@ -85,6 +152,9 @@ export function freshPage(now = START) {
     restored: null,
   });
   freshMarkup();
+  Object.assign(audio, { fail: false, startSuspended: false, tones: [], buses: [] });
+  Object.assign(notifications, { asked: 0, fail: false, shown: [] });
+  Notification.permission = "default";
   locks.queue = [];
   prompts.answer = true;
   prompts.asked = [];

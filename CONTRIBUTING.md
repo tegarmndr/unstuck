@@ -209,9 +209,10 @@ of that script: take a file off the list in the PR that adds its tests.
 | File                    | Covers                                                                  |
 | ----------------------- | ----------------------------------------------------------------------- |
 | `test/timer.test.js`    | What each button does, rounds, work and rest time, a set carrying over  |
+| `test/alarm.test.js`    | The alarm's beeps, stopping them, and the time's up notification        |
 | `test/state.test.js`    | Time on the problem, naming and renaming sets                           |
 | `test/session.test.js`  | Keeping the session, putting it back, time away, two tabs, damaged data |
-| `test/rounds.test.js`   | What the rounds add up to                                               |
+| `test/rounds.test.js`   | Round lengths: the fields, saving them, bad values, Reset, the note     |
 | `test/share.test.js`    | What the share images and text say about a session                      |
 | `test/i18n.test.js`     | Every language has every text, and every text that's asked for exists   |
 | `test/format.test.js`   | Countdown and durations                                                 |
