@@ -4,15 +4,17 @@ coverage:
   precision: 2
   round: down
   status:
-    # The whole project, against main where the PR started: it may stay the same or go up, not down
+    # The whole project, against main where the PR started: it may stay the same or go up, not down.
+    # Codecov only posts this check on its paid plans; on the free Developer plan it posts patch alone,
+    # and scripts/check-coverage.mjs keeps each file from dropping instead.
     project:
       default:
         target: auto
         threshold: 0%
-    # The lines the PR adds or changes: 90% of them run by the tests, like every file in js/
+    # The lines the PR adds or changes: all of them run by the tests
     patch:
       default:
-        target: 90%
+        target: 100%
 
 comment:
   layout: "condensed_header, diff, files"
