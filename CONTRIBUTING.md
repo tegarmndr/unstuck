@@ -210,6 +210,7 @@ of that script: take a file off the list in the PR that adds its tests.
 | ----------------------- | ----------------------------------------------------------------------- |
 | `test/timer.test.js`    | What each button does, rounds, work and rest time, a set carrying over  |
 | `test/render.test.js`   | What the page and mini timer show in each state; the history            |
+| `test/main.test.js`     | Loading the page; clicks, typing and Enter; leaving; closing popups     |
 | `test/alarm.test.js`    | The alarm's beeps, stopping them, and the time's up notification        |
 | `test/state.test.js`    | Time on the problem, naming and renaming sets                           |
 | `test/session.test.js`  | Keeping the session, putting it back, time away, two tabs, damaged data |

@@ -168,8 +168,11 @@ function freshClock(now) {
   }
 }
 
-/** The page as it is right after loading; what's stored stays. */
-export function freshPage(now = START) {
+/**
+ * The page as it is right after loading; what's stored stays. With markup: false the markup isn't
+ * put back, for the tests of main.js, which finds its elements once, as it loads.
+ */
+export function freshPage(now = START, { markup = true } = {}) {
   freshClock(now);
   Object.assign(S, {
     state: "idle",
@@ -192,7 +195,8 @@ export function freshPage(now = START) {
     askGiveUp: false,
     restored: null,
   });
-  freshMarkup();
+  if (markup) freshMarkup();
+  else document.body.className = "";
   Object.assign(audio, { fail: false, startSuspended: false, tones: [], buses: [] });
   Object.assign(notifications, { asked: 0, fail: false, shown: [] });
   Notification.permission = "default";

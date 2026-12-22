@@ -16,10 +16,7 @@ const METRICS = ["lines", "branches", "functions"];
 // A function the tests never call counts none of its branches, so a file with few tests can show a
 // high branch number that drops as its functions get tests: lower it in that PR and say why.
 const BELOW_TARGET = {
-  "help.js": { lines: 55, branches: 67, functions: 60 },
-  "howto.js": { lines: 39, branches: 66, functions: 14 },
-  "main.js": { lines: 0, branches: 0, functions: 0 },
-  "showcase.js": { lines: 46, branches: 83, functions: 36 },
+  "help.js": { lines: 98, branches: 85, functions: 100 },
 };
 
 const summary = JSON.parse(readFileSync(new URL("../coverage/coverage-summary.json", import.meta.url), "utf8"));
