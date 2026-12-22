@@ -2,7 +2,7 @@
 
 import { EXTRA_MIN } from "./config.js";
 import { notify, requestNotifications, scheduleAlarm, stopAlarm, unlockAudio } from "./alarm.js";
-import { closeMini, mini, openMini, toggleMini } from "./mini.js";
+import { closeMini, openMini, toggleMini } from "./mini.js";
 import { renderFields, resetRounds, roundMin } from "./rounds.js";
 import { S, newProblem, openBlock, openProblem, restBlock, ui, workBlock } from "./state.js";
 import { $ } from "./format.js";
@@ -86,7 +86,7 @@ export const actions = {
   },
   startProblem() {
     unlockAudio();
-    if (!mini) openMini(); // has to happen inside the click
+    openMini(); // if it is on; has to happen inside the click
     S.problemNo++;
     openBlock().problems.push(newProblem(S.problemNo, Date.now()));
     S.round = 1;

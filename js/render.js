@@ -9,7 +9,7 @@ import { renderHowto } from "./howto.js";
 import { t } from "./i18n.js";
 import { icon } from "./icons.js";
 import { renderInvite } from "./invite.js";
-import { MINI_SUPPORTED, mini } from "./mini.js";
+import { MINI_SUPPORTED, mini, miniOn } from "./mini.js";
 import { plannedTime, renderRoundsPanel, roundMin } from "./rounds.js";
 import { renderShowcase } from "./showcase.js";
 import { S, doneIn, doneTotal, elapsed, extLabel, findProblem, openBlock, problemTime, solvedIn, solvedTotal, sumBlocks, tally, ui } from "./state.js";
@@ -91,7 +91,7 @@ export function render() {
   $("summary").classList.toggle("empty", S.blocks.length === 0);
   $("logBtn").setAttribute("aria-expanded", String(ui.logOpen));
   $("miniWrap").hidden = !MINI_SUPPORTED;
-  document.querySelector('[data-action="toggleMini"]').setAttribute("aria-pressed", String(!!mini));
+  document.querySelector('[data-action="toggleMini"]').setAttribute("aria-pressed", String(miniOn));
 
   if (mini) {
     const d = mini.document;

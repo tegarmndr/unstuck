@@ -1,5 +1,6 @@
 // The mini timer: a Document Picture-in-Picture window that stays on top of other apps (Chrome/Edge).
 
+import { STORAGE_KEYS } from "./config.js";
 import { S } from "./state.js";
 import { onAppearanceChange, palette, theme } from "./theme.js";
 
@@ -8,7 +9,11 @@ export const MINI_SUPPORTED = "documentPictureInPicture" in window;
 /** The open PiP window, or null. */
 export let mini = null;
 
-let wanted = false; // the user wants it on; closing the PiP window itself keeps this true
+/**
+ * Whether the user has the mini timer on. Only the Mini timer button changes it: closing the PiP
+ * window or ending a session leaves it on, so the window comes back. Kept across visits.
+ */
+export let miniOn = loadMiniOn();
 let opening = false; // a requestWindow() call is in flight
 let handlers = { onClick: () => {}, onChange: () => {} };
 
@@ -17,8 +22,26 @@ export function configureMini(h) {
   handlers = h;
 }
 
+function loadMiniOn() {
+  try {
+    return localStorage.getItem(STORAGE_KEYS.mini) !== "off";
+  } catch (e) {
+    return true;
+  }
+}
+
+function saveMiniOn() {
+  try {
+    if (miniOn) localStorage.removeItem(STORAGE_KEYS.mini);
+    else localStorage.setItem(STORAGE_KEYS.mini, "off");
+  } catch (e) {
+    // private mode or storage full: it still works until the page is closed
+  }
+}
+
+/** Opens the window if the mini timer is on. Has to be called inside a click or key press. */
 export async function openMini() {
-  if (!MINI_SUPPORTED || mini || opening) return;
+  if (!MINI_SUPPORTED || !miniOn || mini || opening) return;
   opening = true;
   try {
     mini = await documentPictureInPicture.requestWindow({
@@ -32,7 +55,6 @@ export async function openMini() {
   } finally {
     opening = false;
   }
-  wanted = true;
 
   const d = mini.document;
   d.documentElement.dataset.theme = theme;
@@ -61,13 +83,19 @@ export async function openMini() {
   handlers.onChange();
 }
 
+/** Closes the window but leaves the mini timer on, as when the session ends. */
 export function closeMini() {
-  wanted = false;
   if (mini) mini.close();
   mini = null;
 }
 
-export const toggleMini = () => (mini ? closeMini() : openMini());
+/** The Mini timer button: the only thing that turns it on or off. */
+export function toggleMini() {
+  miniOn = !miniOn;
+  saveMiniOn();
+  if (miniOn) openMini();
+  else closeMini();
+}
 
 onAppearanceChange(({ theme: t, palette: p }) => {
   if (!mini) return;
@@ -78,10 +106,10 @@ onAppearanceChange(({ theme: t, palette: p }) => {
 });
 
 // Browsers only allow opening PiP right after a click or key press on the page itself (clicking the
-// browser's tab doesn't count). So if the user closed the window but still wants it, the first
-// interaction on the page brings it back.
+// browser's tab doesn't count). So if the window was closed but the mini timer is still on, the first
+// interaction on the page during a session brings it back.
 function reopenOnInteraction(e) {
-  if (!MINI_SUPPORTED || !wanted || mini || S.state === "idle") return;
+  if (!MINI_SUPPORTED || !miniOn || mini || S.state === "idle" || S.state === "done") return;
   // These buttons manage the mini timer themselves; reopening here would fight them.
   if (e.target.closest?.('[data-action="toggleMini"],[data-action="endSession"]')) return;
   openMini();
