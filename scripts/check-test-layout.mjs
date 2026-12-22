@@ -8,7 +8,7 @@ import { readdirSync } from "node:fs";
 
 // Files that don't have tests yet. Take a file off the list in the PR that adds its tests; the
 // check fails if a file on the list has tests, so the list only gets shorter.
-const NOT_TESTED_YET = ["config.js", "help.js", "howto.js", "icons.js", "main.js", "mini.js", "render.js"];
+const NOT_TESTED_YET = ["config.js", "help.js", "howto.js", "icons.js", "main.js", "render.js"];
 
 const list = (dir, ending) =>
   readdirSync(new URL(`../${dir}/`, import.meta.url), { withFileTypes: true })
