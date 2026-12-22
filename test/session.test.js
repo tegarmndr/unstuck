@@ -5,19 +5,19 @@ import { MIN, freshPage, isAlarmShowing, localStorage, locks, pass, prompts } fr
 const { STORAGE_KEYS } = await import("../js/config.js");
 const { S, findProblem, sumBlocks, ui } = await import("../js/state.js");
 const { actions } = await import("../js/timer.js");
+const { sessionKeeper } = await import("../js/session.js");
 
 const stored = () => JSON.parse(localStorage.getItem(STORAGE_KEYS.session));
 const worked = () => sumBlocks("work", Date.now()) / MIN;
 const rested = () => sumBlocks("rest", Date.now()) / MIN;
 const left = () => (S.endAt - Date.now()) / MIN;
 
-let page; // session.js as loaded by the page that's open now
+let page; // what the page that's open now keeps of the session
 let restored; // what it told the page about the restored session, or null
-let loads = 0;
 
-/** Opens the page. Each load gets its own copy of session.js, as in a browser. */
+/** Opens the page. Each load keeps the session on its own, as in a browser. */
 async function open() {
-  page = await import(`../js/session.js?load=${++loads}`);
+  page = sessionKeeper();
   restored = null;
   page.initSession((r) => (restored = r));
 }

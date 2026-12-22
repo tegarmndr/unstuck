@@ -12,27 +12,6 @@ const SAVE_EVERY = 5000; // how closely we know when the page was last open
 const AWAY_LIMIT = 30 * 60000;
 const SESSION_LIMIT = 6 * 60 * 60000; // away longer than this and the page starts over, without the session
 
-let keeper = false; // this tab is the one that keeps the session
-let saved = false;
-
-/** Whether the session would survive closing the page now. */
-export const isSaved = () => saved;
-
-/** Stores the session as it is now, or removes the stored one when there's none. */
-export function saveSession() {
-  if (!keeper) return;
-  try {
-    if (S.state === "idle") localStorage.removeItem(KEY);
-    else {
-      const { timer, ...session } = S;
-      localStorage.setItem(KEY, JSON.stringify({ version: VERSION, seenAt: Date.now(), ...session }));
-    }
-    saved = true;
-  } catch (e) {
-    saved = false;
-  }
-}
-
 const isTime = (v) => Number.isFinite(v) && v >= 0;
 const isCount = (v) => Number.isInteger(v) && v >= 0;
 const isEnd = (v) => v === null || isTime(v);
@@ -121,23 +100,54 @@ function restore(onRestore) {
 }
 
 /**
- * Starts keeping the session, and restores the stored one. While another tab keeps it, this one
- * waits for its turn and works without saving.
+ * What one page knows about keeping the session: whether it's the tab that keeps it, and whether
+ * the last save worked. The page gets one when it loads. Tests make a new one for each page they open.
  */
-export function initSession(onRestore) {
-  const keep = () => {
-    keeper = true;
-    if (S.state === "idle") restore(onRestore);
-    saveSession();
-    setInterval(saveSession, SAVE_EVERY);
-    addEventListener("pagehide", saveSession);
-    document.addEventListener("visibilitychange", saveSession);
-  };
-  if (!navigator.locks) return keep();
-  navigator.locks
-    .request("unstuck-session", () => {
-      keep();
-      return new Promise(() => {}); // held for as long as the page is open
-    })
-    .catch(() => keeper || keep()); // locks not allowed here
+export function sessionKeeper() {
+  let keeper = false; // this tab is the one that keeps the session
+  let saved = false;
+
+  /** Whether the session would survive closing the page now. */
+  const isSaved = () => saved;
+
+  /** Stores the session as it is now, or removes the stored one when there's none. */
+  function saveSession() {
+    if (!keeper) return;
+    try {
+      if (S.state === "idle") localStorage.removeItem(KEY);
+      else {
+        const { timer, ...session } = S;
+        localStorage.setItem(KEY, JSON.stringify({ version: VERSION, seenAt: Date.now(), ...session }));
+      }
+      saved = true;
+    } catch (e) {
+      saved = false;
+    }
+  }
+
+  /**
+   * Starts keeping the session, and restores the stored one. While another tab keeps it, this one
+   * waits for its turn and works without saving.
+   */
+  function initSession(onRestore) {
+    const keep = () => {
+      keeper = true;
+      if (S.state === "idle") restore(onRestore);
+      saveSession();
+      setInterval(saveSession, SAVE_EVERY);
+      addEventListener("pagehide", saveSession);
+      document.addEventListener("visibilitychange", saveSession);
+    };
+    if (!navigator.locks) return keep();
+    navigator.locks
+      .request("unstuck-session", () => {
+        keep();
+        return new Promise(() => {}); // held for as long as the page is open
+      })
+      .catch(() => keeper || keep()); // locks not allowed here
+  }
+
+  return { isSaved, saveSession, initSession };
 }
+
+export const { isSaved, saveSession, initSession } = sessionKeeper();
