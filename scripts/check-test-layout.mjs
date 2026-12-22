@@ -9,7 +9,6 @@ import { readdirSync } from "node:fs";
 // Files that don't have tests yet. Take a file off the list in the PR that adds its tests; the
 // check fails if a file on the list has tests, so the list only gets shorter.
 const NOT_TESTED_YET = [
-  "alarm.js",
   "cards.js",
   "config.js",
   "help.js",

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { clamp01, hm, hms, mmss, tzOffset } from "../js/format.js";
+import "./helpers/browser.js";
+
+const { $, clamp01, hm, hms, mmss, tzName, tzOffset } = await import("../js/format.js");
 
 test("the countdown rounds up, so 00:00 only shows when time is up", () => {
   assert.deepEqual([600000, 599001, 1, 0, -5000].map(mmss), ["10:00", "10:00", "00:01", "00:00", "00:00"]);
@@ -34,4 +36,13 @@ test("the time zone offset has a sign, hours and minutes", (t) => {
 
 test("clamp01 keeps progress between 0 and 1", () => {
   assert.deepEqual([-0.5, 0, 0.25, 1, 1.5].map(clamp01), [0, 0, 0.25, 1, 1]);
+});
+
+test("$ finds an element on the page by its id", () => {
+  assert.equal($("fields"), document.getElementById("fields"));
+  assert.equal($("nothing-here"), null);
+});
+
+test("the time zone has a name to show", () => {
+  assert.equal(tzName, Intl.DateTimeFormat().resolvedOptions().timeZone);
 });

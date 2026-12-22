@@ -1,9 +1,18 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { freshPage, isAlarmShowing, MIN, pass, prompts } from "./helpers/browser.js";
+import {
+  audio,
+  freshPage,
+  isAlarmShowing,
+  localStorage,
+  MIN,
+  notifications,
+  pass,
+  prompts,
+} from "./helpers/browser.js";
 
 const { S, doneTotal, numberOf, setCurrentSet, solvedTotal, sumBlocks, ui } = await import("../js/state.js");
-const { actions } = await import("../js/timer.js");
+const { actions, rearmAlarm, resumeTimer } = await import("../js/timer.js");
 
 const worked = () => sumBlocks("work", Date.now()) / MIN;
 const rested = () => sumBlocks("rest", Date.now()) / MIN;
@@ -212,4 +221,73 @@ test("a new session starts without a set", () => {
   actions.finishSession();
   actions.startSession();
   assert.equal(S.set, "");
+});
+
+test("a round's alarm is set to ring when the round ends", () => {
+  actions.startSession();
+  actions.startProblem();
+  assert.equal(audio.tones[0].at, 15 * 60);
+});
+
+test("after a refresh, the first click sets the alarm again for the time that's left", () => {
+  actions.startSession();
+  rearmAlarm();
+  assert.equal(audio.tones.length, 0); // no round running
+  actions.startProblem();
+  pass(5);
+  audio.tones = [];
+  rearmAlarm();
+  assert.equal(audio.tones[0].at, 10 * 60);
+});
+
+test("a session put back after time was up shows the alarm again", () => {
+  actions.startSession();
+  actions.startProblem();
+  S.state = "timesup";
+  resumeTimer();
+  assert.ok(isAlarmShowing());
+});
+
+test("time's up is also a notification when the page isn't in front", (t) => {
+  t.mock.method(document, "hasFocus", () => false);
+  actions.startSession();
+  assert.equal(notifications.asked, 1); // starting a session asks once
+  Notification.permission = "granted";
+  actions.startProblem();
+  for (const minutes of [15, 10, 5]) {
+    pass(minutes);
+    if (S.round < 3) actions.nextRound();
+  }
+  assert.deepEqual(
+    notifications.shown.map((n) => n.options.body),
+    [
+      "Round 1 is over. Still stuck? That's fine, you can look a little further now.",
+      "Round 2 is over. Still stuck? That's fine, you can look a little further now.",
+      "You gave it a fair try. Now read the solution and move on.",
+    ],
+  );
+});
+
+test("Settings opens with the round fields, and puts the cursor in the first one", () => {
+  actions.toggleSettings();
+  assert.equal(ui.settingsOpen, true);
+  pass(0.001);
+  assert.equal(document.activeElement, document.getElementById("r1"));
+  actions.toggleSettings();
+  assert.equal(ui.settingsOpen, false);
+});
+
+test("the history and the popups open and close, and opening the guide counts as seeing it", () => {
+  actions.toggleLog();
+  assert.equal(ui.logOpen, true);
+  actions.toggleLog();
+  assert.equal(ui.logOpen, false);
+  const popups = { Help: "helpOpen", Howto: "howtoOpen", Showcase: "showcaseOpen", Invite: "inviteOpen" };
+  for (const [name, flag] of Object.entries(popups)) {
+    actions[`open${name}`]();
+    assert.equal(ui[flag], true, name);
+    actions[`close${name}`]();
+    assert.equal(ui[flag], false, name);
+  }
+  assert.equal(localStorage.getItem("unstuck-help-seen"), "10");
 });
