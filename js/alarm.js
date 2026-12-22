@@ -11,7 +11,7 @@ export function unlockAudio() {
   try {
     if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
     if (ctx.state === "suspended") ctx.resume();
-  } catch (e) {
+  } catch {
     ctx = null;
   }
 }
@@ -46,7 +46,7 @@ export function stopAlarm() {
   if (!bus) return;
   try {
     bus.disconnect();
-  } catch (e) {}
+  } catch {}
   bus = null;
 }
 
@@ -63,5 +63,5 @@ export function notify(body) {
       window.focus();
       n.close();
     };
-  } catch (e) {}
+  } catch {}
 }

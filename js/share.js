@@ -4,14 +4,16 @@ import { CARD_FORMATS, drawCard, duration } from "./cards.js";
 import { APP_URL } from "./config.js";
 import { $, hm } from "./format.js";
 import { t } from "./i18n.js";
-import { S, doneIn, elapsed, numberOf, setOf, solvedIn } from "./state.js";
+import { doneIn, elapsed, numberOf, S, setOf, solvedIn } from "./state.js";
 
 let format = CARD_FORMATS[0];
 
 /** Picks the image's shape, and with it what the image and the text say. */
 export function setShareFormat(next) {
   format = CARD_FORMATS.includes(next) ? next : CARD_FORMATS[0];
-  document.querySelectorAll("[data-share-format]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.shareFormat === format)));
+  document
+    .querySelectorAll("[data-share-format]")
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.shareFormat === format)));
   const note = $("shareFormatNote");
   note.dataset.i18n = `share.${format}Note`;
   note.textContent = t(note.dataset.i18n);
@@ -72,7 +74,12 @@ function setList(blocks) {
   if (!problems.some((p) => p.set)) return [];
   const sets = new Map();
   finished(blocks.flatMap((b) => b.problems ?? [])).forEach((p, i) => {
-    const set = sets.get(setOf(p)) ?? { name: setOf(p) || t("share.otherProblems"), other: !setOf(p), ms: 0, problems: [] };
+    const set = sets.get(setOf(p)) ?? {
+      name: setOf(p) || t("share.otherProblems"),
+      other: !setOf(p),
+      ms: 0,
+      problems: [],
+    };
     set.ms += elapsed(p);
     set.problems.push(problems[i]);
     sets.set(setOf(p), set);
@@ -80,11 +87,22 @@ function setList(blocks) {
   // "Other problems" last, whenever they were worked on
   return [...sets.values()]
     .sort((a, b) => a.other - b.other)
-    .map(({ ms, ...set }) => ({ ...set, time: duration(ms), note: t("share.problemCount", { done: set.problems.length }) }));
+    .map(({ ms, ...set }) => ({
+      ...set,
+      time: duration(ms),
+      note: t("share.problemCount", { done: set.problems.length }),
+    }));
 }
 
 /** The sets the problems finished in a block are in, as "black-jack, card-games", or "". */
-const setsIn = (block) => [...new Set(finished(block.problems ?? []).map(setOf).filter(Boolean))].join(", ");
+const setsIn = (block) =>
+  [
+    ...new Set(
+      finished(block.problems ?? [])
+        .map(setOf)
+        .filter(Boolean),
+    ),
+  ].join(", ");
 
 /** Numbered as in the history. A block of a few seconds with nothing done in it is left out. */
 function blockList(blocks, now) {
@@ -105,7 +123,7 @@ function blockList(blocks, now) {
         keep: done > 0 || ms >= 30000,
       };
     })
-    .filter((b, i, all) => b.keep || all.length === 1);
+    .filter((b, _i, all) => b.keep || all.length === 1);
 }
 
 const shareText = (s) =>
@@ -118,7 +136,10 @@ function fullText(s) {
   const lines = {
     summary: [],
     problems: s.sets.length
-      ? [...s.sets.flatMap((set) => ["", `${set.name} (${set.note}, ${set.time})`, ...set.problems.map(problemLine)]), ""]
+      ? [
+          ...s.sets.flatMap((set) => ["", `${set.name} (${set.note}, ${set.time})`, ...set.problems.map(problemLine)]),
+          "",
+        ]
       : s.problems.map(problemLine),
     timeline: s.blocks.map((b) => `• ${b.label}: ${b.time} (${b.note})`),
   }[format];
@@ -160,7 +181,7 @@ export const shareActions = {
     try {
       await navigator.clipboard.writeText(fullText(sessionStats()));
       status(t("share.copied"));
-    } catch (e) {
+    } catch {
       status(t("share.copyFailed"));
     }
   },

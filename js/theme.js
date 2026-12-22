@@ -18,11 +18,13 @@ function store(key, value, isDefault) {
   try {
     if (isDefault) localStorage.removeItem(key);
     else localStorage.setItem(key, value);
-  } catch (e) {}
+  } catch {}
 }
 
 function pressed(attr, value) {
-  document.querySelectorAll(`[${attr}]`).forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute(attr) === value)));
+  document
+    .querySelectorAll(`[${attr}]`)
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute(attr) === value)));
 }
 
 export function setTheme(t) {

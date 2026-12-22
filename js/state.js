@@ -42,7 +42,16 @@ export const restBlock = (start) => ({ type: "rest", start, end: null });
  * n counts every problem in the session and doesn't change; end is null while it's being worked on;
  * round is the last one reached; name is "" until it's given one; set is "" when it's in none.
  */
-export const newProblem = (n, start, set = "") => ({ n, name: "", set, start, end: null, away: 0, round: 1, solved: false });
+export const newProblem = (n, start, set = "") => ({
+  n,
+  name: "",
+  set,
+  start,
+  end: null,
+  away: 0,
+  round: 1,
+  solved: false,
+});
 
 export const openBlock = () => S.blocks[S.blocks.length - 1];
 export const openProblem = () => openBlock().problems.at(-1);
@@ -51,7 +60,8 @@ export const openProblem = () => openBlock().problems.at(-1);
 export const elapsed = (x, now) => (x.end ?? now) - x.start - (x.away ?? 0);
 
 /** How long the problem being worked on has taken so far, all its rounds and extra time included; null between problems. */
-export const problemTime = (now) => (["running", "timesup", "solution"].includes(S.state) ? elapsed(openProblem(), now) : null);
+export const problemTime = (now) =>
+  ["running", "timesup", "solution"].includes(S.state) ? elapsed(openProblem(), now) : null;
 
 export const sumBlocks = (type, now) =>
   S.blocks.filter((b) => b.type === type).reduce((sum, b) => sum + elapsed(b, now), 0);

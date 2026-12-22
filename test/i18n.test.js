@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import "./helpers/browser.js";
 
@@ -31,15 +31,27 @@ test("every text index.html asks for exists", () => {
     keys.push(...pairs.split(";").map((pair) => pair.split(":")[1]));
   }
   assert.ok(keys.length > 0);
-  assert.deepEqual(keys.filter((k) => !(k in en)), []);
+  assert.deepEqual(
+    keys.filter((k) => !(k in en)),
+    [],
+  );
 });
 
 test("every text the code names exists", () => {
   // Any quoted "group.name" whose group is one of the dictionary's. Keys put together from parts aren't seen.
-  const groups = [...new Set(Object.keys(en).filter((k) => k.includes(".")).map((k) => k.split(".")[0]))];
+  const groups = [
+    ...new Set(
+      Object.keys(en)
+        .filter((k) => k.includes("."))
+        .map((k) => k.split(".")[0]),
+    ),
+  ];
   const key = new RegExp(`"((?:${groups.join("|")})\\.\\w+)"`, "g");
   const files = readdirSync(new URL("../js", import.meta.url)).filter((f) => f !== "i18n.js");
   const named = files.flatMap((f) => [...read(`js/${f}`).matchAll(key)].map((m) => [f, m[1]]));
   assert.ok(named.length > 0);
-  assert.deepEqual(named.filter(([, k]) => !(k in en)), []);
+  assert.deepEqual(
+    named.filter(([, k]) => !(k in en)),
+    [],
+  );
 });

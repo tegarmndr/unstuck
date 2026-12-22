@@ -33,7 +33,7 @@
     if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
     const p = localStorage.getItem("unstuck-palette");
     if (["rose", "peach", "teal", "sky"].includes(p)) document.documentElement.dataset.palette = p;
-  } catch (e) {}
+  } catch {}
 </script>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>

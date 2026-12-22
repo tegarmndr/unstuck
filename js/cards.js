@@ -113,7 +113,9 @@ async function drawImage(height, paint) {
   const p = palette();
 
   await Promise.all(
-    [`700 80px ${SANS}`, `600 40px ${SANS}`, `500 34px ${SANS}`, `700 160px ${MONO}`].map((f) => document.fonts.load(f)),
+    [`700 80px ${SANS}`, `600 40px ${SANS}`, `500 34px ${SANS}`, `700 160px ${MONO}`].map((f) =>
+      document.fonts.load(f),
+    ),
   );
   const logo = new Image();
   logo.src = "favicon.svg";
@@ -274,7 +276,10 @@ function drawSummary(ctx, p, s, top, bottom) {
 function problemsLayout(s, room, size) {
   const { row, head, space } = size;
   const items = s.sets.length
-    ? s.sets.flatMap((set, i) => [{ head: set, h: head + (i ? space : 0), space: i ? space : 0 }, ...set.problems.map((problem) => ({ problem, h: row }))])
+    ? s.sets.flatMap((set, i) => [
+        { head: set, h: head + (i ? space : 0), space: i ? space : 0 },
+        ...set.problems.map((problem) => ({ problem, h: row })),
+      ])
     : s.problems.map((problem) => ({ problem, h: row }));
   const total = items.reduce((sum, item) => sum + item.h, 0);
   if (total <= room) return { shown: items, more: 0, height: total };
@@ -451,7 +456,10 @@ function drawPitch(ctx, p, top, bottom) {
   const GAP = 84;
   const RADIUS = 190;
   // The texts have their own line breaks; a line that's still too long is wrapped
-  const lines = (key) => t(key).split("\n").flatMap((line) => wrap(ctx, line, INNER));
+  const lines = (key) =>
+    t(key)
+      .split("\n")
+      .flatMap((line) => wrap(ctx, line, INNER));
   const titleFont = `700 98px ${SANS}`;
   const aboutFont = `500 46px ${SANS}`;
   ctx.font = titleFont;

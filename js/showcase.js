@@ -21,7 +21,11 @@ export function exampleBlocks() {
     solved,
   });
   return [
-    { ...workBlock(at(0)), end: at(57), problems: [problem(1, 1, 8, 1), problem(2, 8, 26, 2), problem(3, 26, 56, 3, false)] },
+    {
+      ...workBlock(at(0)),
+      end: at(57),
+      problems: [problem(1, 1, 8, 1), problem(2, 8, 26, 2), problem(3, 26, 56, 3, false)],
+    },
     { ...restBlock(at(57)), end: at(65) },
     { ...workBlock(at(65)), end: at(81), problems: [problem(4, 65, 71, 1), problem(5, 71, 80, 1)] },
   ];
@@ -32,7 +36,8 @@ const total = (blocks, type) => hms(blocks.filter((b) => b.type === type).reduce
 /** Looks like the history in render.js, without its fields and buttons. */
 function historyHtml(blocks) {
   const { done, solved, withSolution } = statsFor(blocks);
-  const stat = (key, value, kind = "") => `<div class="stat ${kind}"><span>${t(key)}</span><span class="mono">${value}</span></div>`;
+  const stat = (key, value, kind = "") =>
+    `<div class="stat ${kind}"><span>${t(key)}</span><span class="mono">${value}</span></div>`;
   const count = { work: 0, rest: 0 };
   const rows = blocks.map((b) => {
     const problems = (b.problems ?? []).map(

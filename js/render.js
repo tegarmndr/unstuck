@@ -14,8 +14,22 @@ import { plannedTime, renderRoundsPanel, roundMin } from "./rounds.js";
 import { fillTopic } from "./share.js";
 import { renderShowcase } from "./showcase.js";
 import {
-  S, doneIn, doneTotal, elapsed, extLabel, findProblem, numberOf, openBlock, openProblem, problemTime, setOf, solvedIn,
-  solvedTotal, sumBlocks, tally, ui,
+  doneIn,
+  doneTotal,
+  elapsed,
+  extLabel,
+  findProblem,
+  numberOf,
+  openBlock,
+  openProblem,
+  problemTime,
+  S,
+  setOf,
+  solvedIn,
+  solvedTotal,
+  sumBlocks,
+  tally,
+  ui,
 } from "./state.js";
 import { timesUp } from "./timer.js";
 
@@ -34,9 +48,11 @@ const button = (action, label, kind, ico) =>
 function buttonsFor(compact) {
   const b = (action, label, kind, ico) => button(action, label, kind, compact ? "" : ico);
   if (ui.askGiveUp) {
-    return (compact ? "" : `<p class="ask">${t("giveUp.ask")}</p>`) +
+    return (
+      (compact ? "" : `<p class="ask">${t("giveUp.ask")}</p>`) +
       b("keepTrying", t("btn.keepTrying"), "ghost") +
-      b("seeSolution", t(compact ? "btn.seeSolutionShort" : "btn.seeSolution"), "primary");
+      b("seeSolution", t(compact ? "btn.seeSolutionShort" : "btn.seeSolution"), "primary")
+    );
   }
   const giveUp = `<div class="sub">${b("giveUp", t("btn.giveUp"), "quiet", "flag")}</div>`;
   switch (S.state) {
@@ -51,7 +67,12 @@ function buttonsFor(compact) {
     case "running":
       return b("solved", t("btn.solved"), "ok", "check") + giveUp;
     case "timesup": {
-      const more = b("extend", t(compact ? "btn.thinkMoreShort" : "btn.thinkMore", { min: EXTRA_MIN }), "ghost", "clock");
+      const more = b(
+        "extend",
+        t(compact ? "btn.thinkMoreShort" : "btn.thinkMore", { min: EXTRA_MIN }),
+        "ghost",
+        "clock",
+      );
       if (S.round < 3) {
         const next = t(compact ? "btn.nextRoundShort" : "btn.nextRound", { round: S.round + 1 });
         return b("nextRound", next, "warn", "next") + more + b("solved", t("btn.solved"), "ok", "check") + giveUp;
@@ -70,13 +91,15 @@ function buttonsFor(compact) {
 
 function renderPips() {
   $("pips").hidden = S.state === "rest" || S.state === "done";
-  $("pips").innerHTML = [0, 1, 2].map((i) => {
-    const n = i + 1;
-    const done = S.round > n || (S.round === n && (S.state === "timesup" || S.state === "solution"));
-    const cur = S.round === n && S.state === "running";
-    const time = t("pip.time", { min: roundMin[i], ext: cur ? extLabel() : "" });
-    return `<span class="pip ${done ? "done" : cur ? "cur" : ""}"><small>${t("pip.round", { n })}</small>${time}</span>`;
-  }).join("");
+  $("pips").innerHTML = [0, 1, 2]
+    .map((i) => {
+      const n = i + 1;
+      const done = S.round > n || (S.round === n && (S.state === "timesup" || S.state === "solution"));
+      const cur = S.round === n && S.state === "running";
+      const time = t("pip.time", { min: roundMin[i], ext: cur ? extLabel() : "" });
+      return `<span class="pip ${done ? "done" : cur ? "cur" : ""}"><small>${t("pip.round", { n })}</small>${time}</span>`;
+    })
+    .join("");
 }
 
 export function render() {
@@ -159,7 +182,12 @@ function timerView(now) {
       return { cd: "00:00", phase: t("phase.outOfRounds"), frac: 0, label: problem };
     case "rest": {
       const r = now - openBlock().start;
-      return { cd: r >= 3600000 ? hms(r) : hms(r).slice(3), phase: t("phase.resting"), frac: 1, label: t("top.resting") };
+      return {
+        cd: r >= 3600000 ? hms(r) : hms(r).slice(3),
+        phase: t("phase.resting"),
+        frac: 1,
+        label: t("top.resting"),
+      };
     }
     case "done": {
       const work = sumBlocks("work", now);
@@ -211,7 +239,13 @@ export function tick() {
   $("ringFg").style.strokeDashoffset = RING_LENGTH * (1 - clamp01(v.frac));
 
   // Live status first (stays readable on narrow tabs), app name last so the tab is always identifiable.
-  const titleKey = { running: "title.running", timesup: "title.timesUp", solution: "title.solution", rest: "title.rest", done: "title.done" };
+  const titleKey = {
+    running: "title.running",
+    timesup: "title.timesUp",
+    solution: "title.solution",
+    rest: "title.rest",
+    done: "title.done",
+  };
   document.title = t(titleKey[S.state] ?? "title.idle", { cd: v.cd, round: S.round });
 
   if (ui.logOpen && S.blocks.length) renderSummary(now);
@@ -261,7 +295,9 @@ const usesSets = () => S.blocks.some((b) => b.problems?.some((p) => setOf(p)));
 /** A name you can type over, how it ended and how long it took. */
 function problemRow(p) {
   const n = numberOf(p);
-  const result = t(p.end === null ? "log.inRound" : p.solved ? "log.solvedInRound" : "log.usedSolution", { round: p.round });
+  const result = t(p.end === null ? "log.inRound" : p.solved ? "log.solvedInRound" : "log.usedSolution", {
+    round: p.round,
+  });
   return `<li>
       <label class="problem-name" title="${t("log.rename")}">
         <input type="text" data-problem="${p.n}" maxlength="${PROBLEM_NAME_MAX}" placeholder="${t("log.problem", { n })}"
@@ -281,7 +317,9 @@ function setHead(run, alone) {
   const solved = done.filter((p) => p.solved).length;
   const ns = run.problems.map((p) => p.n).join(" ");
   // Alone in its block, the set's count and time would only repeat the block's
-  const totals = alone ? "<span></span><span></span>" : `<span class="muted">${tally(done.length, solved)}</span><span class="mono" data-dur></span>`;
+  const totals = alone
+    ? "<span></span><span></span>"
+    : `<span class="muted">${tally(done.length, solved)}</span><span class="mono" data-dur></span>`;
   return `<li class="set-head">
       <label class="problem-name" title="${t("log.renameSet")}">
         <input type="text" data-set="${ns}" maxlength="${PROBLEM_NAME_MAX}" placeholder="${t("log.noSet")}"
@@ -297,7 +335,8 @@ function problemRows(block) {
   if (!usesSets()) return `<ul class="problems">${block.problems.map(problemRow).join("")}</ul>`;
   const runs = runsOf(block.problems);
   const rows = runs.map(
-    (run) => `${setHead(run, runs.length === 1)}<li class="set-problems"><ul>${run.problems.map(problemRow).join("")}</ul></li>`,
+    (run) =>
+      `${setHead(run, runs.length === 1)}<li class="set-problems"><ul>${run.problems.map(problemRow).join("")}</ul></li>`,
   );
   return `<ul class="problems sets">${rows.join("")}</ul>`;
 }
@@ -361,12 +400,18 @@ function renderSummary(now) {
 
   // Durations and names are filled in after, in the order drawn: each block, then its sets and problems
   const timed = S.blocks.flatMap(timedIn);
-  $("rows").querySelectorAll("[data-dur]").forEach((el, i) => {
-    el.textContent = hms(durationOf(timed[i], now));
-  });
+  $("rows")
+    .querySelectorAll("[data-dur]")
+    .forEach((el, i) => {
+      el.textContent = hms(durationOf(timed[i], now));
+    });
   const fill = (input, value) => {
     if (input !== document.activeElement && input.value !== value) input.value = value;
   };
-  $("rows").querySelectorAll("[data-problem]").forEach((input) => fill(input, findProblem(Number(input.dataset.problem)).name));
-  $("rows").querySelectorAll("[data-set]").forEach((input) => fill(input, setOf(findProblem(Number(input.dataset.set.split(" ")[0])))));
+  $("rows")
+    .querySelectorAll("[data-problem]")
+    .forEach((input) => fill(input, findProblem(Number(input.dataset.problem)).name));
+  $("rows")
+    .querySelectorAll("[data-set]")
+    .forEach((input) => fill(input, setOf(findProblem(Number(input.dataset.set.split(" ")[0])))));
 }

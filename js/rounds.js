@@ -1,8 +1,8 @@
 // Round durations: optional, stored only when they differ from the defaults.
 
 import { DEFAULT_ROUND_MIN, ROUND_LIMITS, STORAGE_KEYS } from "./config.js";
-import { t } from "./i18n.js";
 import { $ } from "./format.js";
+import { t } from "./i18n.js";
 import { S } from "./state.js";
 
 const validMin = (v) => Number.isInteger(v) && v >= ROUND_LIMITS.min && v <= ROUND_LIMITS.max;
@@ -11,7 +11,7 @@ function load() {
   try {
     const v = JSON.parse(localStorage.getItem(STORAGE_KEYS.rounds));
     if (Array.isArray(v) && v.length === 3 && v.every(validMin)) return v;
-  } catch (e) {}
+  } catch {}
   return DEFAULT_ROUND_MIN.slice();
 }
 
@@ -27,7 +27,7 @@ function save() {
   try {
     if (isDefaultRounds()) localStorage.removeItem(STORAGE_KEYS.rounds);
     else localStorage.setItem(STORAGE_KEYS.rounds, JSON.stringify(roundMin));
-  } catch (e) {}
+  } catch {}
 }
 
 export function resetRounds() {
@@ -37,15 +37,17 @@ export function resetRounds() {
 }
 
 export function renderFields() {
-  $("fields").innerHTML = [0, 1, 2].map(
-    (i) => `
+  $("fields").innerHTML = [0, 1, 2]
+    .map(
+      (i) => `
       <label class="field" for="r${i + 1}">
         <span class="fname">${t("settings.round", { n: i + 1 })}</span>
         <input type="number" id="r${i + 1}" data-round="${i}" value="${roundMin[i]}"
                placeholder="${DEFAULT_ROUND_MIN[i]}" min="${ROUND_LIMITS.min}" max="${ROUND_LIMITS.max}"
                step="1" inputmode="numeric" required>
       </label>`,
-  ).join("");
+    )
+    .join("");
 }
 
 /** Saves each valid value as it's typed; a bad one is only marked. */

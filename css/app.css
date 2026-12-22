@@ -3,6 +3,7 @@
 }
 
 [hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: hidden has to win over any display a class sets */
   display: none !important;
 }
 
@@ -15,7 +16,9 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
-  transition: background 0.3s, color 0.3s;
+  transition:
+    background 0.3s,
+    color 0.3s;
 }
 
 .mono {
@@ -205,6 +208,7 @@ button.link:active {
   width: min(640px, calc(100vw - 24px));
   max-width: none;
   max-height: min(760px, calc(100vh - 24px));
+  /* biome-ignore lint/suspicious/noDuplicateProperties: the line above is for browsers without dvh */
   max-height: min(760px, calc(100dvh - 24px));
   flex-direction: column;
   padding: 0;
@@ -635,7 +639,10 @@ button {
   color: var(--text);
   font: 600 15px var(--sans);
   cursor: pointer;
-  transition: transform 0.05s, filter 0.15s, background 0.15s;
+  transition:
+    transform 0.05s,
+    filter 0.15s,
+    background 0.15s;
 }
 
 button:active {

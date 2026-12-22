@@ -22,7 +22,7 @@ const HELP_VERSION = 10;
 function seenVersion() {
   try {
     return Number(localStorage.getItem(STORAGE_KEYS.helpSeen)) || 0;
-  } catch (e) {
+  } catch {
     return HELP_VERSION; // no storage: don't nag
   }
 }
@@ -36,7 +36,7 @@ export const hasNewInGuide = () => seenVersion() > 0 && seenVersion() < HELP_VER
 export function markHelpSeen() {
   try {
     localStorage.setItem(STORAGE_KEYS.helpSeen, String(HELP_VERSION));
-  } catch (e) {}
+  } catch {}
 }
 
 /** What to know right after a session was put back, or "". */

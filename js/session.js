@@ -20,18 +20,30 @@ const isName = (v) => typeof v === "string" && v.length <= PROBLEM_NAME_MAX;
 const isOptionalName = (v) => v === undefined || isName(v); // sessions stored before sets existed have none
 
 const validProblem = (p) =>
-  isCount(p.n) && isName(p.name) && isOptionalName(p.set) &&
-  isTime(p.start) && isEnd(p.end) && isTime(p.away) && isRound(p.round) && typeof p.solved === "boolean";
+  isCount(p.n) &&
+  isName(p.name) &&
+  isOptionalName(p.set) &&
+  isTime(p.start) &&
+  isEnd(p.end) &&
+  isTime(p.away) &&
+  isRound(p.round) &&
+  typeof p.solved === "boolean";
 
 const validBlock = (b) =>
-  isTime(b.start) && isEnd(b.end) &&
+  isTime(b.start) &&
+  isEnd(b.end) &&
   (b.type === "rest" ||
-    (b.type === "work" && isTime(b.away) && isCount(b.extraMin) && Array.isArray(b.problems) && b.problems.every(validProblem)));
+    (b.type === "work" &&
+      isTime(b.away) &&
+      isCount(b.extraMin) &&
+      Array.isArray(b.problems) &&
+      b.problems.every(validProblem)));
 
 /** The state has to fit the blocks too: a round needs a problem that's still open, for example. */
 function valid(s) {
   if (s?.version !== VERSION || !isTime(s.seenAt) || !Array.isArray(s.blocks) || !s.blocks.length) return false;
-  if (!s.blocks.every(validBlock) || ![s.problemNo, s.round, s.ext].every(isCount) || !isOptionalName(s.set)) return false;
+  if (!s.blocks.every(validBlock) || ![s.problemNo, s.round, s.ext].every(isCount) || !isOptionalName(s.set))
+    return false;
   const last = s.blocks.at(-1);
   const inProblem = last.type === "work" && last.end === null && last.problems.at(-1)?.end === null;
   switch (s.state) {
@@ -53,7 +65,7 @@ function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
     return valid(s) ? s : null;
-  } catch (e) {
+  } catch {
     return null;
   }
 }
@@ -120,7 +132,7 @@ export function sessionKeeper() {
         localStorage.setItem(KEY, JSON.stringify({ version: VERSION, seenAt: Date.now(), ...session }));
       }
       saved = true;
-    } catch (e) {
+    } catch {
       saved = false;
     }
   }

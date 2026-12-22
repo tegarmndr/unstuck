@@ -1,15 +1,15 @@
 import { $ } from "./format.js";
 import { initPopup, isFirstVisit, renderGuide } from "./help.js";
 import { initHowto } from "./howto.js";
-import { applyStatic, currentLanguage, onLanguageChange, setLanguage } from "./i18n.js";
+import { currentLanguage, onLanguageChange, setLanguage } from "./i18n.js";
 import { initInvite, inviteActions } from "./invite.js";
 import { configureMini } from "./mini.js";
 import { render, tick } from "./render.js";
 import { onRoundCommit, onRoundInput, renderFields } from "./rounds.js";
 import { initSession, isSaved, saveSession } from "./session.js";
-import { S, findProblem, renameSet, setCurrentSet, ui } from "./state.js";
 import { initShare, setShareFormat, shareActions } from "./share.js";
 import { initShowcase } from "./showcase.js";
+import { findProblem, renameSet, S, setCurrentSet, ui } from "./state.js";
 import { palette, setPalette, setTheme, theme } from "./theme.js";
 import { actions, onTimerChange, rearmAlarm } from "./timer.js";
 

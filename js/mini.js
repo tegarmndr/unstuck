@@ -25,7 +25,7 @@ export function configureMini(h) {
 function loadMiniOn() {
   try {
     return localStorage.getItem(STORAGE_KEYS.mini) !== "off";
-  } catch (e) {
+  } catch {
     return true;
   }
 }
@@ -34,7 +34,7 @@ function saveMiniOn() {
   try {
     if (miniOn) localStorage.removeItem(STORAGE_KEYS.mini);
     else localStorage.setItem(STORAGE_KEYS.mini, "off");
-  } catch (e) {
+  } catch {
     // private mode or storage full: it still works until the page is closed
   }
 }
@@ -49,7 +49,7 @@ export async function openMini() {
       height: 270,
       preferInitialWindowPlacement: true, // always the default spot and size, not where it was last dragged
     });
-  } catch (e) {
+  } catch {
     mini = null;
     return;
   } finally {
