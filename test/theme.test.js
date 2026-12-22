@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { beforeEach, test } from "node:test";
-import { freshPage, localStorage } from "./helpers/browser.js";
+import { freshPage, localStorage, storage } from "./helpers/browser.js";
 
 // index.html puts stored choices on <html> before the page paints; the module starts from them
 const root = document.documentElement;
@@ -79,13 +79,9 @@ test("every colour has a button", () => {
   assert.deepEqual(Object.keys(pressed("data-palette-choice")).sort(), [...PALETTES].sort());
 });
 
-test("a choice that can't be stored still applies", (t) => {
-  t.mock.method(Storage.prototype, "setItem", () => {
-    throw new Error("full");
-  });
-  t.mock.method(Storage.prototype, "removeItem", () => {
-    throw new Error("blocked");
-  });
+test("a choice that can't be stored still applies", () => {
+  storage.refuses.add("setItem");
+  storage.refuses.add("removeItem");
   setTheme("dark");
   setPalette("peach");
   setPalette("violet");

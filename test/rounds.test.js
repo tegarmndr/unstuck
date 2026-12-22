@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { freshPage, localStorage, MIN } from "./helpers/browser.js";
+import { freshPage, localStorage, MIN, storage } from "./helpers/browser.js";
 
 // Round lengths set on an earlier visit, there before the page loads
 localStorage.setItem("unstuck-rounds", JSON.stringify([20, 10, 10]));
@@ -73,10 +73,8 @@ test("input from anything but a round's field is left to others", () => {
   assert.equal(rounds.onRoundCommit({ target: other }), false);
 });
 
-test("a change still applies when the browser won't store it", (t) => {
-  t.mock.method(Storage.prototype, "setItem", () => {
-    throw new Error("Storage is full");
-  });
+test("a change still applies when the browser won't store it", () => {
+  storage.refuses.add("setItem");
   type(3, "7");
   assert.equal(rounds.roundMin[2], 7);
 });

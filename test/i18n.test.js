@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { beforeEach, test } from "node:test";
-import { freshPage, localStorage } from "./helpers/browser.js";
+import { freshPage, localStorage, storage } from "./helpers/browser.js";
 
 const { applyStatic, currentLanguage, LANGUAGES, locale, onLanguageChange, setLanguage, startingLanguage, STRINGS, t } =
   await import("../js/i18n.js");
@@ -91,10 +91,8 @@ test("a language picked before is used; until then, Indonesian if it's anywhere 
   }
 });
 
-test("when storage can't be read, the browser's language is used", (t) => {
-  t.mock.method(Storage.prototype, "getItem", () => {
-    throw new Error("Blocked");
-  });
+test("when storage can't be read, the browser's language is used", () => {
+  storage.refuses.add("getItem");
   assert.equal(startingLanguage(), "en");
 });
 
@@ -120,10 +118,8 @@ test("a language applied without picking it isn't remembered, and one we don't h
   assert.equal(currentLanguage(), "en");
 });
 
-test("a pick that can't be stored still changes the language", (t) => {
-  t.mock.method(Storage.prototype, "setItem", () => {
-    throw new Error("Storage is full");
-  });
+test("a pick that can't be stored still changes the language", () => {
+  storage.refuses.add("setItem");
   setLanguage("id");
   assert.equal(currentLanguage(), "id");
 });
