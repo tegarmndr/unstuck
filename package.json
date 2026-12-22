@@ -8,6 +8,8 @@
   },
   "scripts": {
     "prepare": "git config core.hooksPath .githooks || true",
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build-site.mjs _site",
     "lint": "biome ci .",
     "format": "biome check --write .",
     "test": "node --test test/*.test.js && node scripts/check-test-layout.mjs",
