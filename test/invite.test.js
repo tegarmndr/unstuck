@@ -1,13 +1,12 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
-import { freshPage, pass } from "./helpers/browser.js";
+import { $, freshPage, pass } from "./helpers/browser.js";
 import { drawn } from "./helpers/canvas.js";
 
 const { APP_URL } = await import("../js/config.js");
 const { setLanguage, t } = await import("../js/i18n.js");
 const { initInvite, inviteActions, platformLinks, renderInvite } = await import("../js/invite.js");
 
-const $ = (id) => document.getElementById(id);
 const status = () => $("inviteStatus").textContent;
 
 /** Lets the image finish drawing. */

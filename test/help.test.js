@@ -1,12 +1,11 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { freshPage, localStorage, storage } from "./helpers/browser.js";
+import { $, freshPage, localStorage, storage } from "./helpers/browser.js";
 
 const { hasNewInGuide, initPopup, isFirstVisit, markHelpSeen, renderGuide, renderHelp } = await import("../js/help.js");
 const { S, ui } = await import("../js/state.js");
 const { t } = await import("../js/i18n.js");
 
-const $ = (id) => document.getElementById(id);
 const guide = () => $("guide").textContent;
 const guideIn = (state, more = {}) => {
   Object.assign(S, { state, round: 1, ext: 0 }, more);

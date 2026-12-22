@@ -1,11 +1,10 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { freshPage } from "./helpers/browser.js";
+import { $, freshPage } from "./helpers/browser.js";
 
 const { initHowto, renderHowto } = await import("../js/howto.js");
 const { setLanguage } = await import("../js/i18n.js");
 
-const $ = (id) => document.getElementById(id);
 const buttonNames = () => [...$("howtoBody").querySelectorAll("tbody th")].map((th) => th.textContent);
 
 beforeEach(() => {
