@@ -37,9 +37,11 @@ const isTime = (v) => Number.isFinite(v) && v >= 0;
 const isCount = (v) => Number.isInteger(v) && v >= 0;
 const isEnd = (v) => v === null || isTime(v);
 const isRound = (v) => v === 1 || v === 2 || v === 3;
+const isName = (v) => typeof v === "string" && v.length <= PROBLEM_NAME_MAX;
+const isOptionalName = (v) => v === undefined || isName(v); // sessions stored before sets existed have none
 
 const validProblem = (p) =>
-  isCount(p.n) && typeof p.name === "string" && p.name.length <= PROBLEM_NAME_MAX &&
+  isCount(p.n) && isName(p.name) && isOptionalName(p.set) &&
   isTime(p.start) && isEnd(p.end) && isTime(p.away) && isRound(p.round) && typeof p.solved === "boolean";
 
 const validBlock = (b) =>
@@ -50,7 +52,7 @@ const validBlock = (b) =>
 /** The state has to fit the blocks too: a round needs a problem that's still open, for example. */
 function valid(s) {
   if (s?.version !== VERSION || !isTime(s.seenAt) || !Array.isArray(s.blocks) || !s.blocks.length) return false;
-  if (!s.blocks.every(validBlock) || ![s.problemNo, s.round, s.ext].every(isCount)) return false;
+  if (!s.blocks.every(validBlock) || ![s.problemNo, s.round, s.ext].every(isCount) || !isOptionalName(s.set)) return false;
   const last = s.blocks.at(-1);
   const inProblem = last.type === "work" && last.end === null && last.problems.at(-1)?.end === null;
   switch (s.state) {
@@ -106,6 +108,7 @@ function restore(onRestore) {
   const stored = load();
   if (!stored) return;
   const { version, seenAt, ...session } = stored;
+  session.set ??= "";
   if (Date.now() - seenAt > SESSION_LIMIT) {
     localStorage.removeItem(KEY);
     onRestore({ expired: true });

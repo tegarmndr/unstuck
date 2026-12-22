@@ -154,6 +154,8 @@ test("stored data that doesn't fit is ignored", async () => {
     "a problem number that's text": (s) => (s.blocks[0].problems[0].n = "<b>1</b>"),
     "a time that's text": (s) => (s.blocks[0].start = "now"),
     "no round": (s) => (s.round = 0),
+    "a set that's not text": (s) => (s.blocks[0].problems[0].set = 1),
+    "a set name that's too long": (s) => (s.set = "x".repeat(41)),
   };
   const cases = Object.entries(broken).map(([name, change]) => {
     const s = structuredClone(good);
@@ -200,4 +202,26 @@ test("a second tab leaves the stored session alone until the first one closes", 
 
   locks.release();
   assert.deepEqual([S.state, page.isSaved()], ["running", true]);
+});
+
+test("the set is still there after a refresh", async () => {
+  actions.startSession();
+  const { setCurrentSet } = await import("../js/state.js");
+  setCurrentSet("black-jack");
+  actions.startProblem();
+  await reopenAfter(1);
+  assert.deepEqual([S.set, findProblem(1).set], ["black-jack", "black-jack"]);
+});
+
+test("a session stored before sets existed is put back without one", async () => {
+  actions.startSession();
+  actions.startProblem();
+  page.saveSession();
+  const old = stored();
+  delete old.set;
+  delete old.blocks[0].problems[0].set;
+  freshPage();
+  localStorage.setItem(STORAGE_KEYS.session, JSON.stringify(old));
+  await open();
+  assert.deepEqual([S.state, S.set], ["running", ""]);
 });

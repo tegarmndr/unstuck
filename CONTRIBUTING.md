@@ -90,7 +90,7 @@ Everything is in the visitor's own `localStorage`:
 | `unstuck-mini` | `off` when you turn the mini timer off | Only while it's off |
 | `unstuck-lang` | Language | Only if you pick one; until then it follows your browser |
 | `unstuck-help-seen` | Which version of the How it works guide you've seen, so it only opens once and can flag what's new | After you close or open it |
-| `unstuck-session` | The current session: its times, results and the names you gave to problems | From **Start session** until **Done**, or until the page is opened after more than 6 hours closed |
+| `unstuck-session` | The current session: its times, results, and the names you gave to problems and sets | From **Start session** until **Done**, or until the page is opened after more than 6 hours closed |
 
 ### Images
 
