@@ -40,6 +40,7 @@ const drawnAt = (text) => drawn.texts.find((d) => d.text === text);
 beforeEach(() => {
   freshPage();
   setLanguage("en", { remember: false });
+  drawn.noLogo = false;
 });
 
 test("a session's time reads in hours and minutes, and never as no time at all", () => {
@@ -80,6 +81,17 @@ test("the summary has the logo's name, the date, the headline, the time, the cou
     ["3", "2", "1"],
   );
   assert.ok(texts.includes("Topic · Graphs"));
+});
+
+test("the logo is drawn in the header, and a logo that doesn't load leaves the name on its own", async () => {
+  await drawCard("summary", stats([work(0, problems(1))]));
+  assert.deepEqual(
+    drawn.images.map(({ src, w, h }) => [src, w, h]),
+    [["favicon.svg", 88, 88]],
+  );
+  drawn.noLogo = true;
+  await drawCard("summary", stats([work(0, problems(1))]));
+  assert.deepEqual([drawn.images.length, textsDrawn().includes("Unstuck")], [0, true]);
 });
 
 test("a session with nothing done has no counts and no topic on its summary", async () => {
@@ -177,6 +189,13 @@ test("the timeline has a bar and a line for each block, with its time range and 
   for (const text of ["Work 1", "Rest 1", "Work 2", "10m", "Topic · Graphs"]) assert.ok(texts.includes(text), text);
   assert.ok(texts.includes("09:00 – 09:10 · 2 problems"));
   assert.ok(texts.includes("09:20 – 09:25 · 1 problem · black-jack"));
+});
+
+test("a timeline of blocks with no time in them still draws, with an empty bar", async () => {
+  const now = at(0);
+  const blocks = [{ type: "work", start: now, end: now, away: 0, extraMin: 0, problems: [] }];
+  const blob = await drawCard("timeline", statsFor(blocks, "", now));
+  assert.deepEqual(await pngSize(blob), [1080, 1080]);
 });
 
 test("a timeline too long for the image says how many blocks are left out, and cuts long notes", async () => {

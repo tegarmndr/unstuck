@@ -4,7 +4,7 @@
 // from that file here. How the images look still needs a real browser.
 
 import { readdirSync, readFileSync } from "node:fs";
-import { createCanvas, GlobalFonts } from "@napi-rs/canvas";
+import { Image as CanvasImage, createCanvas, GlobalFonts } from "@napi-rs/canvas";
 
 const fonts = new URL("../../fonts/", import.meta.url);
 for (const file of readdirSync(fonts).filter((f) => f.endsWith(".woff2"))) {
@@ -12,10 +12,11 @@ for (const file of readdirSync(fonts).filter((f) => f.endsWith(".woff2"))) {
 }
 
 /**
- * What the last image put on its canvas: its size, and each piece of text with where it went and in
- * what font. Set `fail` to have the next image fail to encode.
+ * What the last image put on its canvas: its size, each piece of text with where it went and in what
+ * font, and each picture. Set `fail` to have the next image fail to encode, and `noLogo` to have the
+ * logo fail to load.
  */
-export const drawn = { width: 0, height: 0, texts: [], fail: false };
+export const drawn = { width: 0, height: 0, texts: [], images: [], fail: false, noLogo: false };
 
 /** The texts drawn so far, in order. */
 export const textsDrawn = () => drawn.texts.map((d) => d.text);
@@ -28,8 +29,13 @@ function canvasElement() {
     height: 150,
     getContext() {
       canvas = createCanvas(this.width, this.height);
-      Object.assign(drawn, { width: this.width, height: this.height, texts: [] });
+      Object.assign(drawn, { width: this.width, height: this.height, texts: [], images: [] });
       const ctx = canvas.getContext("2d");
+      const drawImage = ctx.drawImage.bind(ctx);
+      ctx.drawImage = (image, x, y, w, h) => {
+        drawn.images.push({ src: image.src, x, y, w, h });
+        drawImage(image, x, y, w, h);
+      };
       const fillText = ctx.fillText.bind(ctx);
       ctx.fillText = (text, x, y, maxWidth) => {
         drawn.texts.push({ text, x, y, font: ctx.font, align: ctx.textAlign });
@@ -42,6 +48,25 @@ function canvasElement() {
     },
   };
 }
+
+// Pictures load from the repo, as the page's do from the site: `new Image()` with a path as its src
+const repo = new URL("../../", import.meta.url);
+const canvasSrc = Object.getOwnPropertyDescriptor(CanvasImage.prototype, "src");
+window.Image = function Image() {
+  const image = new CanvasImage();
+  let path = "";
+  Object.defineProperty(image, "src", {
+    get: () => path,
+    set(value) {
+      path = value;
+      if (!drawn.noLogo) canvasSrc.set.call(image, readFileSync(new URL(value, repo)));
+    },
+  });
+  image.decode = async () => {
+    if (!image.complete || !image.naturalWidth) throw new DOMException("The image can't be decoded", "EncodingError");
+  };
+  return image;
+};
 
 // The default (violet) colours, light and dark, as `--name: light-dark(#light, #dark)` in tokens.css
 const tokens = {};
