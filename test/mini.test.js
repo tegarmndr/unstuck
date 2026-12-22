@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { freshPage, localStorage } from "./helpers/browser.js";
+import { freshPage, localStorage, storage } from "./helpers/browser.js";
 import { freshPip, pip, settle, systemTurns } from "./helpers/pip.js";
 
 // The mini timer was off on the last visit
@@ -140,13 +140,9 @@ test("the Mini timer button turns it off, closes the window and remembers", asyn
   await settle();
 });
 
-test("an on or off that can't be stored still applies", async (t) => {
-  t.mock.method(Storage.prototype, "setItem", () => {
-    throw new Error("full");
-  });
-  t.mock.method(Storage.prototype, "removeItem", () => {
-    throw new Error("blocked");
-  });
+test("an on or off that can't be stored still applies", async () => {
+  storage.refuses.add("setItem");
+  storage.refuses.add("removeItem");
   toggleMini();
   assert.equal(miniModule.miniOn, false);
   toggleMini();

@@ -116,6 +116,21 @@ define(globalThis, "confirm", (text) => {
 
 export const { localStorage } = globalThis;
 
+/**
+ * Storage that refuses, as in private mode or when it's full: add "getItem", "setItem" or
+ * "removeItem" to `storage.refuses`, and freshPage() takes them off again. Mocking Storage.prototype
+ * doesn't do it: happy-dom binds each method to localStorage the first time it's used, and calls
+ * that bound one from then on.
+ */
+export const storage = { refuses: new Set() };
+for (const name of ["getItem", "setItem", "removeItem"]) {
+  const real = Storage.prototype[name];
+  define(localStorage, name, (...args) => {
+    if (storage.refuses.has(name)) throw new DOMException("The storage is full", "QuotaExceededError");
+    return real.apply(localStorage, args);
+  });
+}
+
 export const MIN = 60000;
 export const START = new Date("2026-01-05T09:00:00Z").getTime();
 
@@ -184,6 +199,7 @@ export function freshPage(now = START) {
   locks.queue = [];
   prompts.answer = true;
   prompts.asked = [];
+  storage.refuses.clear();
 }
 
 export const isAlarmShowing = () => document.body.classList.contains("alarm");
