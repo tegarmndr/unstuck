@@ -23,7 +23,6 @@ const BELOW_TARGET = {
   "mini.js": { lines: 46, branches: 40, functions: 27 },
   "render.js": { lines: 0, branches: 0, functions: 0 },
   "showcase.js": { lines: 43, branches: 100, functions: 27 },
-  "theme.js": { lines: 46, branches: 100, functions: 20 },
 };
 
 const summary = JSON.parse(readFileSync(new URL("../coverage/coverage-summary.json", import.meta.url), "utf8"));
