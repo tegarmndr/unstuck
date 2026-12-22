@@ -20,7 +20,7 @@ export function hm(ts) {
   return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-export const tzName = Intl.DateTimeFormat().resolvedOptions().timeZone || "Local time";
+export const tzName = Intl.DateTimeFormat().resolvedOptions().timeZone; // always set, since ES2017
 
 /** → "UTC+07:00" */
 export function tzOffset() {

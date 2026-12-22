@@ -83,10 +83,9 @@ function buttonsFor(compact) {
       return b("finish", t("btn.finish"), "primary", "flag");
     case "rest":
       return b("backToWork", t("btn.backToWork"), "primary", "work");
-    case "done":
+    default: // "done"
       return compact ? "" : b("finishSession", t("btn.done"), "primary", "check");
   }
-  return "";
 }
 
 function renderPips() {
@@ -371,8 +370,9 @@ function renderRows(html) {
   input.setSelectionRange(...cursor);
 }
 
+/** Only once the session has a block. */
 function renderSummary(now) {
-  $("startedAt").textContent = S.blocks.length ? t("log.started", { time: hm(S.blocks[0].start) }) : "";
+  $("startedAt").textContent = t("log.started", { time: hm(S.blocks[0].start) });
   $("workTime").textContent = hms(sumBlocks("work", now));
   $("restTime").textContent = hms(sumBlocks("rest", now));
   $("problemCount").textContent = doneTotal();
