@@ -70,7 +70,7 @@ js/cards.js       draws the share images
 js/showcase.js    the What you get popup: example results
 js/i18n.js        every piece of text the app shows, by language
 js/icons.js       button icons
-test/             the tests: test/<name>.test.js tests js/<name>.js; test/helpers/ stands in for the browser
+test/             the tests: test/<name>.test.js tests js/<name>.js; test/helpers/ sets up the browser
 scripts/          commit, test layout and coverage checks, the link preview image, and the build that versions asset URLs for GitHub Pages
 ```
 
@@ -218,9 +218,11 @@ of that script: take a file off the list in the PR that adds its tests.
 | `test/showcase.test.js` | The example session in What you get adds up                             |
 | `test/invite.test.js`   | The links in Share Unstuck carry the address and the text               |
 
-`test/helpers/browser.js` stands in for the browser and its clock. It draws nothing, so layout, sound, the mini
-timer and the share images still need a look in a real browser. When you fix a bug in the timer or the
-saved session, add a test that fails without the fix.
+`test/helpers/browser.js` sets up the browser for the tests: [happy-dom](https://github.com/capricorn86/happy-dom)
+with the markup of `index.html`, put back before each test with `freshPage()`, and a clock the tests
+move by hand. Nothing is laid out or drawn, so how the page looks, the sound, the mini timer's window
+and the share images still need a look in a real browser. When you fix a bug in the timer or the saved
+session, add a test that fails without the fix.
 
 ### Coverage
 

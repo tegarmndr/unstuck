@@ -1,36 +1,18 @@
-// Just enough of a browser to run the timer and the session store in Node. Import it before
-// anything from js/. Nothing is drawn: what's on the page is checked by hand.
+// The browser for the tests: happy-dom, with the page's own markup from index.html, and a clock the
+// tests move by hand. Import it before anything from js/. Nothing is laid out or drawn, so how the
+// page looks, the sound and the mini timer's window still need a look in a real browser.
 
+import { readFileSync } from "node:fs";
 import { mock } from "node:test";
+import { GlobalRegistrator } from "@happy-dom/global-registrator";
 
-class Element extends EventTarget {
-  dataset = {};
-  classes = new Set();
-  classList = {
-    add: (c) => this.classes.add(c),
-    remove: (c) => this.classes.delete(c),
-    contains: (c) => this.classes.has(c),
-  };
-  setAttribute() {}
-  focus() {}
-}
+GlobalRegistrator.register({ url: "http://localhost:5500/", width: 1280, height: 800 });
 
-const elements = {};
-const document = Object.assign(new Element(), {
-  documentElement: new Element(),
-  body: new Element(),
-  getElementById: (id) => (elements[id] ??= new Element()),
-  querySelectorAll: () => [],
-  hasFocus: () => true,
-});
-
-const stored = new Map();
-export const localStorage = {
-  getItem: (k) => stored.get(k) ?? null,
-  setItem: (k, v) => stored.set(k, String(v)),
-  removeItem: (k) => stored.delete(k),
-  clear: () => stored.clear(),
-};
+// The body of index.html without its scripts: the tests load the modules themselves
+const page = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
+const body = page
+  .slice(page.indexOf(">", page.indexOf("<body")) + 1, page.indexOf("</body>"))
+  .replace(/<script\b[\s\S]*?<\/script>/g, "");
 
 /** Web Locks, as far as the app uses them: whoever asks waits until the one before has let go. */
 export const locks = {
@@ -47,25 +29,33 @@ export const locks = {
   },
 };
 
-const define = (name, value) => Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
-define("window", globalThis);
-define("document", document);
-define("localStorage", localStorage);
-define("navigator", { languages: ["en"], locks });
-define("addEventListener", () => {});
-define("matchMedia", () => ({ matches: false, addEventListener() {} }));
+const define = (target, name, value) =>
+  Object.defineProperty(target, name, { value, configurable: true, writable: true });
+define(navigator, "languages", ["en"]);
+define(navigator, "locks", locks);
+
 /** The answer to the next prompts; `asked` collects their texts. */
 export const prompts = { answer: true, asked: [] };
-define("confirm", (text) => {
+define(globalThis, "confirm", (text) => {
   prompts.asked.push(text);
   return prompts.answer;
 });
+
+export const { localStorage } = globalThis;
 
 export const MIN = 60000;
 export const START = new Date("2026-01-05T09:00:00Z").getTime();
 
 /** Runs the clock forward by this many minutes, timers included. */
 export const pass = (minutes) => mock.timers.tick(minutes * MIN);
+
+/** Puts back the page's markup as it is in index.html. */
+export function freshMarkup() {
+  document.body.innerHTML = body;
+  document.body.className = "";
+  document.body.dataset.state = "idle";
+}
+freshMarkup();
 
 const { S, ui } = await import("../../js/state.js");
 
@@ -94,7 +84,7 @@ export function freshPage(now = START) {
     askGiveUp: false,
     restored: null,
   });
-  document.body.classes.clear();
+  freshMarkup();
   locks.queue = [];
   prompts.answer = true;
   prompts.asked = [];
