@@ -66,6 +66,7 @@ export async function openMini() {
       <span class="sess mono" id="mSession"></span>
     </div>
     <div class="mid">
+      <div class="set" id="mSet"></div>
       <div class="status" id="mStatus"></div>
       <div class="cd mono" id="mCd"></div>
       <div class="bar"><div id="mBar"></div></div>
