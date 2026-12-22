@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read # to tell which commits belong to a PR that's already merged
 
 jobs:
   conventional-commits:
@@ -23,23 +24,42 @@ jobs:
           TITLE: ${{ github.event.pull_request.title }}
         run: scripts/check-commit-msg.sh "$TITLE"
 
-      - name: Check every commit in the PR
+      # A stacked PR still holds the commits of the PR it was built on. Once that one is squash merged,
+      # main has them as one new commit, so git counts the originals as this PR's own. Leave out every
+      # commit GitHub lists under an already merged PR; if it can't say, the commit is checked.
+      - name: List the PR's own commits
         env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
-          status=0
+          : > "$RUNNER_TEMP/commits"
           for sha in $(git rev-list --no-merges --reverse "$BASE..$HEAD"); do
+            merged="$(gh api "repos/$REPO/commits/$sha/pulls" \
+              --jq "[.[] | select(.merged_at != null and .number != $NUMBER) | .number] | first // empty" 2>/dev/null || true)"
+            if [[ -n "$merged" ]]; then
+              echo "↷ ${sha:0:7} already merged in #$merged: $(git log -1 --format=%s "$sha")"
+            else
+              echo "$sha" >> "$RUNNER_TEMP/commits"
+            fi
+          done
+
+      - name: Check every commit in the PR
+        run: |
+          status=0
+          while read -r sha; do
             msg="$(git log -1 --format=%B "$sha")"
             echo "→ ${sha:0:7} ${msg%%$'\n'*}"
             scripts/check-commit-msg.sh "$msg" || status=1
-          done
+          done < "$RUNNER_TEMP/commits"
           exit $status
 
       # One PR = one context: the title and commits may name at most one scope.
       - name: Check the PR stays within one scope
         env:
           TITLE: ${{ github.event.pull_request.title }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
-        run: git log --no-merges --format=%s "$BASE..$HEAD" | scripts/check-pr-scope.sh "$TITLE"
+        run: |
+          while read -r sha; do git log -1 --format=%s "$sha"; done < "$RUNNER_TEMP/commits" |
+            scripts/check-pr-scope.sh "$TITLE"

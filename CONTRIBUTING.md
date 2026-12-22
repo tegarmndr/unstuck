@@ -23,7 +23,9 @@ the PR title, it's probably two PRs.
   the PR title must name it too.
 - Unrelated fixes you notice along the way go in their own PR, even if they're one line.
 - If one change depends on another, open them as **stacked PRs**: the second branch starts from the first,
-  and its PR targets the first branch until that one is merged.
+  and its PR targets the first branch until that one is merged. Once it is, the commits of the first PR
+  that are still in the second branch aren't checked again, so "Update branch" is fine. Where both
+  changed the same lines, rebase the second branch onto `main` instead.
 
 Scopes we use:
 
@@ -174,7 +176,7 @@ Refs: #12
 `git config core.hooksPath .githooks`), so bad messages are caught before you push. To turn it on
 without installing anything, run that `git config` line yourself.
 
-The same check, `scripts/check-commit-msg.sh`, runs in CI on the PR title and on the full message of every commit in the PR.
+The same check, `scripts/check-commit-msg.sh`, runs in CI on the PR title and on the full message of every commit in the PR, leaving out merge commits and commits of a PR that's already merged.
 
 ## Lint and format
 
