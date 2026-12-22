@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { MIN, freshPage, isAlarmShowing, pass, prompts } from "./helpers/browser.js";
+import { freshPage, isAlarmShowing, MIN, pass, prompts } from "./helpers/browser.js";
 
 const { S, doneTotal, numberOf, setCurrentSet, solvedTotal, sumBlocks, ui } = await import("../js/state.js");
 const { actions } = await import("../js/timer.js");
@@ -148,8 +148,14 @@ test("work and rest are timed separately, and the history stays open after a res
   pass(3);
   actions.solved();
   assert.deepEqual([worked(), rested()], [9, 15]);
-  assert.deepEqual(S.blocks.map((b) => b.type), ["work", "rest", "work"]);
-  assert.deepEqual(problems().map((p) => p.n), [1, 2]);
+  assert.deepEqual(
+    S.blocks.map((b) => b.type),
+    ["work", "rest", "work"],
+  );
+  assert.deepEqual(
+    problems().map((p) => p.n),
+    [1, 2],
+  );
 });
 
 test("ending a session asks first, then stops the clock and keeps the summary", () => {
@@ -189,8 +195,14 @@ test("a set goes on to the next problems, across a rest, until it's changed", ()
   actions.solved();
   setCurrentSet("card-games");
   actions.startProblem();
-  assert.deepEqual(problems().map((p) => p.set), ["black-jack", "black-jack", "card-games"]);
-  assert.deepEqual(problems().map((p) => numberOf(p)), [1, 2, 1]);
+  assert.deepEqual(
+    problems().map((p) => p.set),
+    ["black-jack", "black-jack", "card-games"],
+  );
+  assert.deepEqual(
+    problems().map((p) => numberOf(p)),
+    [1, 2, 1],
+  );
 });
 
 test("a new session starts without a set", () => {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { MIN, freshPage, isAlarmShowing, localStorage, locks, pass, prompts } from "./helpers/browser.js";
+import { freshPage, isAlarmShowing, localStorage, locks, MIN, pass, prompts } from "./helpers/browser.js";
 
 const { STORAGE_KEYS } = await import("../js/config.js");
 const { S, findProblem, sumBlocks, ui } = await import("../js/state.js");

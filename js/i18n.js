@@ -214,7 +214,7 @@ const en = {
   "share.focused": "of focused practice",
   "share.topicPill": "Topic · {topic}",
   /** Something to be proud of, whatever the result. */
-  "share.headline": ({ done, solved, duration }) => {
+  "share.headline": ({ done, solved }) => {
     if (!done) return "Put in the practice today";
     if (solved === done) return done === 1 ? "Solved it on my own" : `${done} for ${done}, all solved on my own`;
     if (solved > 0) return `Solved ${solved} of ${done} problems on my own`;
@@ -280,8 +280,7 @@ const en = {
   "help.phone":
     "<b>On a phone</b>, keep the screen on and stay on this page, or the alarm may not ring. A computer works best.",
   "help.logTitle": "Reading your history",
-  "help.logProblems":
-    "A problem's time runs from Start timer until you finish it. Click its name to change it.",
+  "help.logProblems": "A problem's time runs from Start timer until you finish it. Click its name to change it.",
   "help.logSolved": "<b>Solved</b> means you found the answer yourself, with or without a hint.",
   "help.logWithSolution":
     "<b>With solution</b> means you read the full solution. That's practice too. Try the problem again another day.",
@@ -322,7 +321,8 @@ const en = {
   "howto.thinkMore": "You're close. You can use it more than once.",
   "howto.solvedLate": "You have the answer.",
   "howto.giveUpLate": "You'd rather skip the rounds that are left and read the solution now.",
-  "howto.finish": "Shown after round 3, or after <b>See the solution</b>. Read the solution first, then press it to go on.",
+  "howto.finish":
+    "Shown after round 3, or after <b>See the solution</b>. Read the solution first, then press it to go on.",
   "howto.betweenTitle": "4. Between problems",
   "howto.nextProblem": "You're ready for the next problem. It starts at round 1 again.",
   "howto.rest": "You need a break. Your work time pauses until you press <b>Back to work</b>.",
@@ -350,7 +350,8 @@ const en = {
   "howto.noAlarm":
     "<b>No alarm:</b> check that the tab isn't muted. After a refresh, click the page once so your browser lets it play sound.",
   "howto.noNotification": "<b>No notification:</b> allow notifications for this site in your browser's settings.",
-  "howto.noMini": "<b>No mini timer:</b> it needs Chrome or Edge on a computer. Press <b>Mini timer</b> below the timer to turn it on.",
+  "howto.noMini":
+    "<b>No mini timer:</b> it needs Chrome or Edge on a computer. Press <b>Mini timer</b> below the timer to turn it on.",
   "howto.miniTabs":
     "<b>The mini timer doesn't open when you switch tabs:</b> browsers only let it open after a click on this page. Leave it open: it stays on top of other apps.",
 };
@@ -383,7 +384,7 @@ const id = {
   "pip.time": "{min} menit{ext}",
   ext: ({ count, min }) => (count ? ` · +${min}${count > 1 ? ` ×${count}` : " mnt"}` : ""),
   tally: ({ done, solved, withSolution }) =>
-    `${done} soal · ${solved} berhasil` + (withSolution ? ` · ${done - solved} pembahasan` : ""),
+    `${done} soal · ${solved} berhasil${withSolution ? ` · ${done - solved} pembahasan` : ""}`,
 
   "btn.startSession": "Mulai sesi",
   "btn.startTimer": "Mulai timer",
@@ -423,8 +424,7 @@ const id = {
   "mini.resting": "Istirahat",
 
   "notify.title": "Waktu habis",
-  "notify.roundOver":
-    "Ronde {round} selesai. Masih buntu? Tidak apa-apa, di ronde berikutnya kamu boleh cari bantuan.",
+  "notify.roundOver": "Ronde {round} selesai. Masih buntu? Tidak apa-apa, di ronde berikutnya kamu boleh cari bantuan.",
   "notify.outOfRounds": "Kamu sudah cukup mencoba. Sekarang baca pembahasannya, lalu lanjut.",
 
   "bar.settings": "Pengaturan",
@@ -460,7 +460,8 @@ const id = {
   "showcase.close": "Tutup",
   "showcase.note": "Dari satu contoh sesi, mengikuti bahasa dan warna pilihanmu.",
   "showcase.shareTitle": "Bagikan hasilmu",
-  "showcase.share": "Setelah sesi berakhir, hasilnya bisa dibagikan sebagai gambar: ringkasan, semua soal, atau linimasa.",
+  "showcase.share":
+    "Setelah sesi berakhir, hasilnya bisa dibagikan sebagai gambar: ringkasan, semua soal, atau linimasa.",
   "showcase.historyTitle": "Tahu waktumu habis di soal mana",
   "showcase.history":
     "Riwayat mencatat setiap soal: berapa lama dikerjakan, dan apakah kamu bisa mengerjakannya sendiri atau perlu pembahasan.",
@@ -542,7 +543,8 @@ const id = {
   "share.topicPill": "Topik · {topic}",
   "share.headline": ({ done, solved }) => {
     if (!done) return "Hari ini tetap latihan";
-    if (solved === done) return done === 1 ? "1 soal berhasil kukerjakan sendiri" : `${done} soal, semuanya berhasil kukerjakan sendiri`;
+    if (solved === done)
+      return done === 1 ? "1 soal berhasil kukerjakan sendiri" : `${done} soal, semuanya berhasil kukerjakan sendiri`;
     if (solved > 0) return `${solved} dari ${done} soal berhasil kukerjakan sendiri`;
     return done === 1
       ? "Mengerjakan satu soal dan belajar dari pembahasannya"
@@ -554,7 +556,8 @@ const id = {
     return `Hari ini di Unstuck${topic ? ` (${topic})` : ""}: ${parts.join(" · ")} 💪`;
   },
 
-  "guide.idle": "Siapkan soal pertamamu, lalu tekan Mulai sesi. Kamu kerjakan soalnya, Unstuck yang menghitung waktunya.",
+  "guide.idle":
+    "Siapkan soal pertamamu, lalu tekan Mulai sesi. Kamu kerjakan soalnya, Unstuck yang menghitung waktunya.",
   "guide.ready":
     "Pilih satu soal, lalu tekan Mulai timer. Coba sendiri selama {r1} menit. Tidak harus sampai ketemu jawabannya.",
   "guide.extra": "Tambahan {min} menit. Tekan Berhasil kalau jawabannya sudah ketemu.",
@@ -570,8 +573,7 @@ const id = {
     "Masih buntu? Tetap tidak apa-apa. Lihat caranya di ronde 3 ({mins} menit), atau tambah {min} menit kalau sudah hampir ketemu.",
   "guide.outOfRounds":
     "Kamu sudah cukup mencoba, jadi boleh menyerah di sini. Baca pembahasannya, pahami sebisamu, lalu tekan Soal selesai dan lanjut ke soal berikutnya.",
-  "guide.solution":
-    "Baca pembahasannya, pahami sebisamu, lalu tekan Soal selesai dan lanjut ke soal berikutnya.",
+  "guide.solution": "Baca pembahasannya, pahami sebisamu, lalu tekan Soal selesai dan lanjut ke soal berikutnya.",
   "guide.rest": "Waktu latihanmu dijeda. Tekan Lanjut latihan kalau sudah siap.",
   "guide.done":
     "Tombol Selesai menghapus ringkasan ini. Kalau ingin menyimpannya, unduh gambar atau salin teksnya dulu.",
@@ -605,8 +607,7 @@ const id = {
   "help.phone":
     "<b>Di HP</b>, biarkan layar menyala dan tetap di halaman ini. Kalau tidak, alarmnya mungkin tidak berbunyi. Paling enak dipakai di komputer.",
   "help.logTitle": "Membaca riwayat",
-  "help.logProblems":
-    "Durasi soal dihitung dari Mulai timer sampai soalnya selesai. Klik judulnya untuk menggantinya.",
+  "help.logProblems": "Durasi soal dihitung dari Mulai timer sampai soalnya selesai. Klik judulnya untuk menggantinya.",
   "help.logSolved": "<b>Berhasil</b> berarti kamu menemukan jawabannya sendiri, dengan atau tanpa petunjuk.",
   "help.logWithSolution":
     "<b>Pakai pembahasan</b> berarti kamu membaca pembahasan lengkapnya. Itu juga latihan. Coba lagi soalnya di hari lain.",
@@ -647,16 +648,19 @@ const id = {
   "howto.thinkMore": "Sudah hampir ketemu. Boleh dipakai lebih dari sekali.",
   "howto.solvedLate": "Jawabannya sudah ketemu.",
   "howto.giveUpLate": "Kamu ingin melewati sisa rondenya dan langsung baca pembahasannya.",
-  "howto.finish": "Muncul setelah ronde 3, atau setelah <b>Lihat pembahasan</b>. Baca pembahasannya dulu, lalu tekan ini untuk lanjut.",
+  "howto.finish":
+    "Muncul setelah ronde 3, atau setelah <b>Lihat pembahasan</b>. Baca pembahasannya dulu, lalu tekan ini untuk lanjut.",
   "howto.betweenTitle": "4. Setelah satu soal selesai",
   "howto.nextProblem": "Kamu siap lanjut ke soal berikutnya. Soal baru mulai lagi dari ronde 1.",
   "howto.rest": "Kamu mau istirahat sebentar. Waktu latihanmu berhenti sampai kamu menekan <b>Lanjut latihan</b>.",
   "howto.endSession": "Kamu sudah selesai latihan. Ringkasan sesinya akan muncul.",
   "howto.shareTitle": "Membagikan sesi",
-  "howto.shareTopic": "Setelah <b>Akhiri sesi</b>, gulir ringkasannya ke bawah. Kamu bisa menambahkan topik untuk ditampilkan di gambar.",
+  "howto.shareTopic":
+    "Setelah <b>Akhiri sesi</b>, gulir ringkasannya ke bawah. Kamu bisa menambahkan topik untuk ditampilkan di gambar.",
   "howto.shareImage":
     "Pilih gambarnya: <b>Ringkasan</b> untuk totalnya, <b>Per soal</b> untuk setiap soal, atau <b>Linimasa</b> untuk waktu latihan dan istirahat.",
-  "howto.shareSend": "Tekan <b>Unduh gambar</b> atau <b>Salin teks</b>. Di beberapa browser ada juga tombol <b>Bagikan</b>.",
+  "howto.shareSend":
+    "Tekan <b>Unduh gambar</b> atau <b>Salin teks</b>. Di beberapa browser ada juga tombol <b>Bagikan</b>.",
   "howto.shareDone": "Tombol <b>Selesai</b> menghapus sesinya, jadi simpan dulu hasilnya kalau masih perlu.",
   "howto.names": "Judul soal maksimal {chars} karakter, dan ikut tampil di gambar <b>Per soal</b>.",
   "help.logSets":
@@ -675,7 +679,8 @@ const id = {
   "howto.noAlarm":
     "<b>Alarm tidak berbunyi:</b> pastikan tab-nya tidak dibisukan. Setelah memuat ulang halaman, klik halamannya sekali supaya browser mengizinkan suara.",
   "howto.noNotification": "<b>Notifikasi tidak muncul:</b> izinkan notifikasi untuk situs ini di pengaturan browser.",
-  "howto.noMini": "<b>Timer mini tidak muncul:</b> timer mini butuh Chrome atau Edge di komputer. Tekan <b>Timer mini</b> di bawah timer untuk mengaktifkannya.",
+  "howto.noMini":
+    "<b>Timer mini tidak muncul:</b> timer mini butuh Chrome atau Edge di komputer. Tekan <b>Timer mini</b> di bawah timer untuk mengaktifkannya.",
   "howto.miniTabs":
     "<b>Timer mini tidak muncul saat pindah tab:</b> browser hanya mengizinkannya terbuka setelah kamu mengklik halaman ini. Biarkan tetap terbuka, karena ia selalu tampil di atas aplikasi lain.",
 };
@@ -696,7 +701,7 @@ let lang = (() => {
   try {
     const picked = localStorage.getItem(STORAGE_KEY);
     if (LANGUAGES.includes(picked)) return picked;
-  } catch (e) {}
+  } catch {}
   return browserLanguage();
 })();
 export const currentLanguage = () => lang;
@@ -711,10 +716,12 @@ export function setLanguage(next, { remember = true } = {}) {
   if (remember) {
     try {
       localStorage.setItem(STORAGE_KEY, lang);
-    } catch (e) {}
+    } catch {}
   }
   document.documentElement.lang = lang;
-  document.querySelectorAll("[data-lang-choice]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.langChoice === lang)));
+  document
+    .querySelectorAll("[data-lang-choice]")
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.langChoice === lang)));
   applyStatic();
   listeners.forEach((fn) => fn(lang));
 }
@@ -732,7 +739,6 @@ export function t(key, vars = {}) {
 
 /** Locale for dates and times, e.g. "en-GB". */
 export const locale = () => t("locale");
-
 
 /** Fills in the static text in the page (or in another root, like the mini timer). */
 export function applyStatic(root = document) {

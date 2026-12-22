@@ -7,7 +7,16 @@ const { statsFor } = await import("../js/share.js");
 /** Local time today, so the clock times on the image don't depend on the time zone. */
 const at = (h, m, s = 0) => new Date(2026, 0, 5, h, m, s).getTime();
 
-const problem = (n, start, end, extra = {}) => ({ n, name: "", start, end, away: 0, round: 1, solved: false, ...extra });
+const problem = (n, start, end, extra = {}) => ({
+  n,
+  name: "",
+  start,
+  end,
+  away: 0,
+  round: 1,
+  solved: false,
+  ...extra,
+});
 const work = (start, end, problems = [], away = 0) => ({ type: "work", start, end, away, problems, extraMin: 0 });
 const rest = (start, end) => ({ type: "rest", start, end });
 
@@ -60,12 +69,23 @@ test("the timeline is numbered as in the history and drops a short empty block",
 
 test("a session of one short block still shows that block", () => {
   const blocks = statsFor([work(at(9, 0), at(9, 0, 5))], "", NOW).blocks;
-  assert.deepEqual(blocks.map((b) => [b.label, b.time]), [["Work 1", "1m"]]);
+  assert.deepEqual(
+    blocks.map((b) => [b.label, b.time]),
+    [["Work 1", "1m"]],
+  );
 });
 
 test("an empty session is dated now and has nothing in it", () => {
   assert.deepEqual(statsFor([], "", NOW), {
-    date: NOW, work: 0, done: 0, solved: 0, withSolution: 0, topic: "", problems: [], sets: [], blocks: [],
+    date: NOW,
+    work: 0,
+    done: 0,
+    solved: 0,
+    withSolution: 0,
+    topic: "",
+    problems: [],
+    sets: [],
+    blocks: [],
   });
 });
 
@@ -89,14 +109,21 @@ test("without sets there are no groups", () => {
 });
 
 test("problems are numbered from 1 in each set", () => {
-  assert.deepEqual(statsFor(withSets(), "", NOW).problems.map((p) => p.name), [
-    "value_of_card", "Problem 2", "Problem 3", "Problem 1", "Problem 1",
-  ]);
+  assert.deepEqual(
+    statsFor(withSets(), "", NOW).problems.map((p) => p.name),
+    ["value_of_card", "Problem 2", "Problem 3", "Problem 1", "Problem 1"],
+  );
 });
 
 test("finished problems are grouped by set across rests, with the ones in none last", () => {
   assert.deepEqual(
-    statsFor(withSets(), "", NOW).sets.map(({ name, other, note, time, problems }) => [name, other, note, time, problems.length]),
+    statsFor(withSets(), "", NOW).sets.map(({ name, other, note, time, problems }) => [
+      name,
+      other,
+      note,
+      time,
+      problems.length,
+    ]),
     [
       ["black-jack", false, "3 problems", "35m", 3],
       ["card-games", false, "1 problem", "10m", 1],
@@ -106,9 +133,8 @@ test("finished problems are grouped by set across rests, with the ones in none l
 });
 
 test("the timeline says which sets each block worked on", () => {
-  assert.deepEqual(statsFor(withSets(), "", NOW).blocks.map((b) => b.note), [
-    "09:00 – 09:30 · 2 problems · black-jack",
-    "09:30 – 09:40",
-    "09:40 – 10:30 · 3 problems · black-jack, card-games",
-  ]);
+  assert.deepEqual(
+    statsFor(withSets(), "", NOW).blocks.map((b) => b.note),
+    ["09:00 – 09:30 · 2 problems · black-jack", "09:30 – 09:40", "09:40 – 10:30 · 3 problems · black-jack, card-games"],
+  );
 });

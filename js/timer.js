@@ -1,13 +1,13 @@
 // What each button does, and how rounds start and end.
 
-import { EXTRA_MIN } from "./config.js";
 import { notify, requestNotifications, scheduleAlarm, stopAlarm, unlockAudio } from "./alarm.js";
-import { closeMini, openMini, toggleMini } from "./mini.js";
-import { renderFields, resetRounds, roundMin } from "./rounds.js";
-import { S, newProblem, openBlock, openProblem, restBlock, ui, workBlock } from "./state.js";
+import { EXTRA_MIN } from "./config.js";
 import { $ } from "./format.js";
 import { markHelpSeen } from "./help.js";
 import { t } from "./i18n.js";
+import { closeMini, openMini, toggleMini } from "./mini.js";
+import { renderFields, resetRounds, roundMin } from "./rounds.js";
+import { newProblem, openBlock, openProblem, restBlock, S, ui, workBlock } from "./state.js";
 
 let onChange = () => {};
 /** Called when the timer changes on its own (time's up), so the page can re-render. */

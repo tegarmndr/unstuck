@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { MIN, freshPage, pass } from "./helpers/browser.js";
+import { freshPage, MIN, pass } from "./helpers/browser.js";
 
 const { S, problemTime, renameSet, setCurrentSet, sumBlocks } = await import("../js/state.js");
 const { actions } = await import("../js/timer.js");
@@ -38,7 +38,10 @@ test("a set typed once the problem has started counts for that problem too", () 
   setCurrentSet("Chapter 3");
   actions.solved();
   actions.startProblem();
-  assert.deepEqual(problems().map((p) => p.set), ["Chapter 3", "Chapter 3"]);
+  assert.deepEqual(
+    problems().map((p) => p.set),
+    ["Chapter 3", "Chapter 3"],
+  );
 });
 
 test("renaming a set renames its problems, and the next ones follow if it's the latest", () => {
@@ -48,7 +51,10 @@ test("renaming a set renames its problems, and the next ones follow if it's the 
   actions.solved();
   renameSet([1], "black-jack");
   actions.startProblem();
-  assert.deepEqual(problems().map((p) => p.set), ["black-jack", "black-jack"]);
+  assert.deepEqual(
+    problems().map((p) => p.set),
+    ["black-jack", "black-jack"],
+  );
   actions.solved();
   setCurrentSet("card-games");
   renameSet([1, 2], "Black jack");

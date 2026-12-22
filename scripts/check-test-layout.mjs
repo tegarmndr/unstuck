@@ -33,7 +33,8 @@ const problems = [];
 
 for (const name of sources) {
   if (untested.has(name)) {
-    if (tests.includes(name)) problems.push(`test/${name}.test.js exists: take ${name}.js off NOT_TESTED_YET in this script`);
+    if (tests.includes(name))
+      problems.push(`test/${name}.test.js exists: take ${name}.js off NOT_TESTED_YET in this script`);
   } else if (!tests.includes(name)) problems.push(`js/${name}.js has no tests: add test/${name}.test.js`);
 }
 for (const name of tests) {

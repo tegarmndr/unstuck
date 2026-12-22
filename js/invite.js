@@ -25,7 +25,10 @@ export const platformLinks = () =>
 const render = () =>
   ($("invitePlatforms").innerHTML = platformLinks()
     // In a new tab, so a running timer isn't interrupted
-    .map(([name, link]) => `<a class="chip" href="${link.replaceAll("&", "&amp;")}" target="_blank" rel="noopener noreferrer">${name}</a>`)
+    .map(
+      ([name, link]) =>
+        `<a class="chip" href="${link.replaceAll("&", "&amp;")}" target="_blank" rel="noopener noreferrer">${name}</a>`,
+    )
     .join(""));
 
 const status = (key) => ($("inviteStatus").textContent = key ? t(key) : "");
@@ -37,13 +40,14 @@ const canShareFiles = () =>
   navigator.canShare?.({ files: [new File([], "unstuck-invite.png", { type: "image/png" })] }) ?? false;
 
 async function drawStory() {
-  const drawing = (image = drawInvite());
+  image = drawInvite();
+  const drawing = image;
   try {
     const url = URL.createObjectURL(await drawing);
     if (image !== drawing) return URL.revokeObjectURL(url); // opened again in the meantime
     URL.revokeObjectURL(imageUrl);
     $("inviteImage").src = imageUrl = url;
-  } catch (e) {
+  } catch {
     status("invite.imageFailed");
   }
 }
@@ -52,7 +56,7 @@ async function copy(text) {
   try {
     await navigator.clipboard.writeText(text);
     status("share.copied");
-  } catch (e) {
+  } catch {
     status("invite.copyFailed");
   }
 }
@@ -75,7 +79,7 @@ export const inviteActions = {
       Object.assign(document.createElement("a"), { href: url, download: "unstuck-invite.png" }).click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       status("share.saved");
-    } catch (e) {
+    } catch {
       status("invite.imageFailed");
     }
   },
