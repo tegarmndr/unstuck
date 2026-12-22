@@ -71,12 +71,13 @@ js/showcase.js    the What you get popup: example results
 js/i18n.js        every piece of text the app shows, by language
 js/icons.js       button icons
 test/             the tests: test/<name>.test.js tests js/<name>.js; test/helpers/ sets up the browser
-scripts/          commit, test layout and coverage checks, the link preview image, and the build that versions asset URLs for GitHub Pages
+scripts/          commit, test layout and coverage checks, the local server, the link preview image, and the build that versions asset URLs for GitHub Pages
 ```
 
 The modules have to be served over HTTP, not opened as files, and the mini timer needs `localhost` or
-HTTPS. See [Running locally](README.md#running-locally). `--bind 127.0.0.1` keeps that server on your own
-computer, so others on the same network can't browse the folder.
+HTTPS. See [Running locally](README.md#running-locally): `npm start` (`scripts/serve.mjs`) serves the
+repo to your own computer only, so others on the same network can't browse the folder, and without
+caching, so a reload always shows your latest change.
 
 ### What's stored
 
@@ -298,7 +299,7 @@ Start from [`.github/release-notes-template.md`](.github/release-notes-template.
 
 ### Deployment
 
-Every push to `main` runs the **Deploy** workflow: `scripts/build-site.py` copies the app into
+Every push to `main` runs the **Deploy** workflow: `npm run build` (`scripts/build-site.mjs`) copies the app into
 `_site` and adds `?v=<hash of the file>` to every CSS, JS, font and image reference (JS modules through an
 import map), then the workflow publishes `_site` to GitHub Pages if the [tests](#tests) pass. GitHub Pages lets browsers cache
 files for 10 minutes; the hashes make sure a new `index.html` never loads an old stylesheet or script.
@@ -309,4 +310,4 @@ tag can be moved to other code. Dependabot opens one PR a month with the updates
 PRs, so after merging one, check that the deploy succeeded. Pin any new action the same way.
 
 If you add a new CSS or JS file that `index.html` or another file references by path, add it to
-`scripts/build-site.py`; the build fails if `index.html` is left with an unversioned reference.
+`scripts/build-site.mjs`; the build fails if `index.html` is left with an unversioned reference.

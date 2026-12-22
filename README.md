@@ -87,15 +87,15 @@ There is no account and no tracking, and the page makes no requests to other sit
 
 ## Running locally
 
-Unstuck is plain HTML, CSS and JavaScript, with nothing to install or build.
+Unstuck is plain HTML, CSS and JavaScript, with nothing to build. You need [Node.js](https://nodejs.org) 20.19 or later.
 
 ```sh
 git clone https://github.com/tegarmndr/unstuck.git
 cd unstuck
-python3 -m http.server 5500 --bind 127.0.0.1
+npm start
 ```
 
-Then open [http://localhost:5500](http://localhost:5500). To run the tests, use `npm install` once and then `npm test`, with [Node.js](https://nodejs.org) 20.19 or later.
+Then open [http://localhost:5500](http://localhost:5500). `npm start` needs nothing installed; to run the tests, use `npm install` once and then `npm test`.
 
 ## Contributing
 
