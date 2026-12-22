@@ -25,6 +25,9 @@ const en = {
   "top.noProblem": "Timer not started",
   "top.problem": "Problem {problem} · ",
   "top.resting": "Resting",
+  // The field over the buttons: the set the next problems go in
+  "set.label": "Problem set",
+  "set.placeholder": "Optional, e.g. Chapter 3",
   "phase.notStarted": "Not started",
   "phase.ready": "Ready to start",
   "phase.round": "Round {round}{ext}",
@@ -66,7 +69,7 @@ const en = {
   "giveUp.note": "That's fine. Your history will show this problem as With solution.",
   "confirm.endSession": "End this session? You'll see a summary of it next.",
   "confirm.finishSession":
-    "Clear this session? The summary, problem names and times will be deleted. To keep them, cancel and download the image or copy the text first.",
+    "Clear this session? The summary, the names of problems and sets, and the times will be deleted. To keep them, cancel and download the image or copy the text first.",
 
   // Browser tab title
   "title.idle": "Unstuck",
@@ -174,6 +177,9 @@ const en = {
   "log.problem": "Problem {n}",
   "log.nameOf": "Name of problem {n}",
   "log.rename": "Click to rename",
+  "log.setName": "Name of the set",
+  "log.renameSet": "Click to rename the set",
+  "log.noSet": "No set",
   "log.inRound": "Round {round} · now",
   "log.solvedInRound": "Solved · round {round}",
   "log.usedSolution": "With solution",
@@ -359,6 +365,8 @@ const id = {
   "top.noProblem": "Timer belum jalan",
   "top.problem": "Soal {problem} · ",
   "top.resting": "Istirahat",
+  "set.label": "Set soal",
+  "set.placeholder": "Opsional, mis. Bab 3",
   "phase.notStarted": "Belum mulai",
   "phase.ready": "Siap mulai",
   "phase.round": "Ronde {round}{ext}",
@@ -393,7 +401,7 @@ const id = {
   "giveUp.note": "Tidak apa-apa. Di riwayat, soal ini ditandai Pakai pembahasan.",
   "confirm.endSession": "Akhiri sesi ini? Setelah ini kamu akan melihat ringkasannya.",
   "confirm.finishSession":
-    "Hapus sesi ini? Ringkasan, judul soal, dan durasinya akan terhapus. Kalau ingin menyimpannya, batalkan, lalu unduh gambar atau salin teksnya dulu.",
+    "Hapus sesi ini? Ringkasan, judul soal, nama set, dan durasinya akan terhapus. Kalau ingin menyimpannya, batalkan, lalu unduh gambar atau salin teksnya dulu.",
 
   "title.idle": "Unstuck",
   "title.running": "{cd} · Ronde {round} · Unstuck",
@@ -493,6 +501,9 @@ const id = {
   "log.problem": "Soal {n}",
   "log.nameOf": "Judul soal {n}",
   "log.rename": "Klik untuk mengganti judul",
+  "log.setName": "Nama set soal",
+  "log.renameSet": "Klik untuk mengganti nama set",
+  "log.noSet": "Tanpa set",
   "log.inRound": "Ronde {round} · sekarang",
   "log.solvedInRound": "Berhasil · ronde {round}",
   "log.usedSolution": "Pakai pembahasan",
