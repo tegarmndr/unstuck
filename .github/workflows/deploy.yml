@@ -45,6 +45,9 @@ jobs:
           cache: npm
       - name: Install the test tools
         run: npm ci
+      # Biome: lint rules and formatting (biome.jsonc). Fails on any finding, with a note on the line.
+      - name: Lint and check formatting
+        run: npm run lint
       # Runs the tests under c8, then checks coverage (scripts/check-coverage.mjs) and that test/
       # mirrors js/ (scripts/check-test-layout.mjs)
       - name: Run the tests and check coverage

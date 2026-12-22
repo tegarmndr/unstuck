@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  // Lints and formats the code: npm run lint checks, npm run format fixes what it can.
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  // Markdown and SVG are left as they are
+  "files": { "includes": ["**", "!package-lock.json", "!**/*.svg", "!**/*.md"] },
+  "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },
+  "javascript": { "formatter": { "quoteStyle": "double" } },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "a11y": {
+        // The popups' bodies scroll, and a region that scrolls has to take focus to be scrolled with
+        // the keyboard
+        "noNoninteractiveTabindex": "off",
+        // Asks for <fieldset> instead of role="group": same meaning, but its own styles to undo
+        "useSemanticElements": "off"
+      },
+      "style": {
+        // The stylesheets are ordered by part of the page, not by specificity
+        "noDescendingSpecificity": "off"
+      },
+      "suspicious": {
+        // Allows `list.forEach((x) => x.doSomething())`: what the callback returns is ignored anyway
+        "useIterableCallbackReturn": "off"
+      }
+    }
+  },
+  "assist": { "enabled": true, "actions": { "source": { "organizeImports": "on" } } }
+}

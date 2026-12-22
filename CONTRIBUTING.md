@@ -175,6 +175,19 @@ without installing anything, run that `git config` line yourself.
 
 The same check, `scripts/check-commit-msg.sh`, runs in CI on the PR title and on the full message of every commit in the PR.
 
+## Lint and format
+
+```sh
+npm run lint     # what CI checks: lint rules and formatting
+npm run format   # formats the code and applies the fixes that are safe
+```
+
+[Biome](https://biomejs.dev) does both, with the settings in `biome.jsonc`: its recommended rules,
+2 spaces, double quotes, lines up to 120 characters. Markdown and SVG are left alone. A rule that's
+turned off has its reason next to it in `biome.jsonc`; to allow one line, put a
+`biome-ignore <rule>: <reason>` comment above it. The [Biome extension](https://biomejs.dev/guides/editors/first-party-extensions/)
+for VS Code formats on save with the same settings.
+
 ## Tests
 
 ```sh
