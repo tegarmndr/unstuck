@@ -243,6 +243,7 @@ const en = {
   "restored.runningAway":
     "You were away for a while, so that time isn't counted. Click or tap the page so the alarm can ring.",
   "restored.away": "You were away for a while, so that time isn't counted.",
+  "restored.expired": "Your last session was more than 6 hours ago, so this is a new start.",
 
   // How it works dialog (inline HTML allowed)
   "help.focusTitle": "Why use it?",
@@ -277,7 +278,7 @@ const en = {
   "help.knowMini":
     "The <b>mini timer</b> (Chrome and Edge) stays on top of other apps. If you close it, click the page to bring it back. Press <b>Mini timer</b> to turn it off.",
   "help.knowTab":
-    "Your session stays in <b>this browser</b> until you press Done, even if you close the tab. The alarm can't ring while the tab is closed.",
+    "Your session stays in <b>this browser</b> until you press Done, even if you close the tab. If the page stays closed for more than 6 hours, it starts over. The alarm can't ring while the tab is closed.",
   "help.knowShare": "<b>Share images</b> are made in your browser. Nothing is uploaded.",
   "help.habitTitle": "It comes with practice",
   "help.habit":
@@ -553,6 +554,7 @@ const id = {
   "restored.runningAway":
     "Kamu sempat pergi cukup lama, jadi waktunya tidak dihitung. Klik atau ketuk halaman ini supaya alarmnya bisa berbunyi.",
   "restored.away": "Kamu sempat pergi cukup lama, jadi waktunya tidak dihitung.",
+  "restored.expired": "Sesi terakhirmu sudah lebih dari 6 jam yang lalu, jadi kamu mulai dari awal lagi.",
 
   "help.focusTitle": "Kenapa pakai Unstuck?",
   "help.focus":
@@ -586,7 +588,7 @@ const id = {
   "help.knowMini":
     "<b>Timer mini</b> (Chrome dan Edge) selalu tampil di atas aplikasi lain. Kalau tertutup, klik halaman ini untuk memunculkannya lagi. Untuk mematikannya, tekan tombol <b>Timer mini</b>.",
   "help.knowTab":
-    "Sesimu tersimpan di <b>browser ini</b> sampai kamu menekan Selesai, walaupun tab-nya ditutup. Alarm tidak bisa berbunyi selama tab tertutup.",
+    "Sesimu tersimpan di <b>browser ini</b> sampai kamu menekan Selesai, walaupun tab-nya ditutup. Kalau halamannya tertutup lebih dari 6 jam, kamu mulai dari awal lagi. Alarm tidak bisa berbunyi selama tab tertutup.",
   "help.knowShare": "<b>Gambar untuk dibagikan</b> dibuat di browsermu. Tidak ada yang diunggah.",
   "help.habitTitle": "Bisa karena biasa",
   "help.habit":

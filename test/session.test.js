@@ -109,12 +109,29 @@ test("the summary stays until Done, which removes the stored session", async () 
   actions.startSession();
   pass(5);
   actions.endSession();
-  await reopenAfter(1000);
+  await reopenAfter(300);
   assert.deepEqual([S.state, worked(), ui.logOpen], ["done", 5, true]);
   prompts.answer = true;
   actions.finishSession();
   page.saveSession();
   assert.equal(stored(), null);
+});
+
+test("after more than 6 hours away, the page starts over without the session", async () => {
+  actions.startSession();
+  actions.startProblem();
+  pass(4);
+  await reopenAfter(6 * 60 + 1);
+  assert.deepEqual([S.state, restored], ["idle", { expired: true }]);
+  assert.equal(stored(), null);
+});
+
+test("6 hours away, but not more, still goes on", async () => {
+  actions.startSession();
+  pass(5);
+  actions.rest();
+  await reopenAfter(6 * 60);
+  assert.deepEqual([S.state, restored.timeAway], ["rest", false]);
 });
 
 test("after a crash, at most the last few seconds are unknown", () => {
