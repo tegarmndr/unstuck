@@ -240,19 +240,27 @@ fails without the fix.
 ### Coverage
 
 `npm run coverage` runs the tests under [c8](https://github.com/bcoe/c8) and then
-`scripts/check-coverage.mjs`. Every file in `js/` needs **90%** of its lines, branches and functions
+`scripts/check-coverage.mjs`. Every file in `js/` needs **all** of its lines, branches and functions
 run by the tests, and a file no test loads counts as 0%. The table it prints shows the lines no test
 reaches, and `coverage/index.html` shows them in the code.
 
-That goes for a new file too, from the PR that adds it.
+A few files aren't at 100% yet. `FLOORS` at the top of the script keeps the coverage each has now:
+
+- It may not go below its floor.
+- When tests take it higher, the check fails until you raise the floor to the new number, in the
+  same PR. A file that reaches 100% leaves the list.
+- A new file starts at 100%, from the PR that adds it.
+
+So coverage only stays the same or goes up. Lowering a floor needs a reason in the PR, like a function
+tested for the first time whose branches now count. Removing tested code isn't one.
 
 CI also sends the coverage to [Codecov](https://app.codecov.io/github/tegarmndr/unstuck) (`codecov.yml`),
-which compares each PR with `main` and adds two checks and a comment to it:
+which compares each PR with `main` and adds a check and a comment to it:
 
-- **codecov/project**: the coverage of the whole project may stay the same or go up, not down.
-- **codecov/patch**: 90% of the lines the PR adds or changes are run by the tests.
+- **codecov/patch**: every line the PR adds or changes is run by the tests.
 
-What `main` measures once a PR is merged is what the next PR is compared with, so coverage only goes up.
+`codecov.yml` also asks for **codecov/project** (the whole project against `main`), but Codecov only
+posts it on its paid plans. On the free Developer plan the floors above do that job.
 
 ## Releasing
 
