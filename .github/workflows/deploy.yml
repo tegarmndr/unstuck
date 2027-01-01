@@ -32,7 +32,7 @@ jobs:
         run: npm run build
       - name: Upload the site
         if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
 
@@ -60,7 +60,7 @@ jobs:
       # Codecov's signature before it runs; raise it by hand from github.com/codecov/codecov-cli/releases.
       # No telemetry is sent.
       - name: Upload the coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           files: coverage/lcov.info
           disable_search: true
